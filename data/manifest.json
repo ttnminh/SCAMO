@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "source": "fictional scenarios.json",
+  "sha256": "3ecbaffec9fdf87e76282834deb9dc5f40af197e079687b4a46929a1cd10feca",
+  "splitCounts": {
+    "train": 24,
+    "dev": 16,
+    "heldout": 40,
+    "demo": 2
+  },
+  "riskCounts": {
+    "demo": {
+      "True": 1,
+      "False": 1
+    },
+    "dev": {
+      "True": 7,
+      "False": 9
+    },
+    "heldout": {
+      "True": 20,
+      "False": 20
+    },
+    "train": {
+      "True": 12,
+      "False": 12
+    }
+  },
+  "limitations": [
+    "AI-authored and AI-reviewed; no independent human annotation agreement measured",
+    "Small scripted corpus; not representative of deployment traffic"
+  ]
+}

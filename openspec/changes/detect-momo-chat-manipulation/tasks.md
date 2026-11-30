@@ -5,7 +5,7 @@ All dates are in Vietnam time in 2026. Start the three owner workstreams in para
 ## 1. Scope and handoff · November 28
 
 - [ ] 1.1 All three agree on the message envelope, model export and inference format, and `/assess` request and response. Verify that one fictional fixture exercises the agreed message IDs, verdict, and evidence fields across all three workstreams.
-- [ ] 1.2 Person 3 checks the organizer’s Developer Mode interpretation and confirms the submission cutoff. Record the organizer response or pending status and the submission time in the team checklist.
+- [ ] 1.2 Person 1 verifies personal-machine extension installation for recording. Person 3 records the user-supplied contest requirements and separately verifies the submission cutoff; lack of a Developer Mode ruling does not block the independent web product.
 
 ## 2. Person 1 · Chrome extension · November 28–30
 
@@ -15,9 +15,9 @@ All dates are in Vietnam time in 2026. Start the three owner workstreams in para
 
 ## 3. Person 2 · Screening model and evaluation · November 28–December 1
 
-- [ ] 3.1 Build the labeling rubric from SCAMBENCH and write a fictional Vietnamese MoMo corpus. Verify action, tactic, and evidence labels, scenario-family separation, and held-out coverage of benign, subtle, and out-of-scope cases. Use a reviewed subset of the Vietnamese SMS data for the auxiliary baseline and record attribution and sanitization in the README.
-- [ ] 3.2 Fit a character n-gram classifier and replay the development chats with the keyword baseline, a single threshold, and the strong-or-accumulated rule. Prioritize a free CPU notebook on Kaggle or Google Colab and verify that a fresh session can run training and export the model. Record timely recall, benign prompt rate, and estimated LLM calls per 100 incoming messages for each setting. Select the setting against the agreed review budget, save the exported weights and metrics outside the runtime, and verify browser and training scores agree on fixed accented, accentless, and abbreviated inputs.
-- [ ] 3.3 Run the frozen two-stage pipeline on the held-out chats and report timely trigger recall, benign prompt rate, LLM calls per 100 incoming messages, alert precision and recall, and median review latency. Include sample counts, subtle-case misses, and warnings delayed by the wait between reviews. Confirm the two public replay fixtures are separate and exercise one warning and one reviewed benign result.
+- [x] 3.1 Build the labeling rubric from SCAMBENCH and write a fictional Vietnamese MoMo corpus. Verify action, tactic, and evidence labels, scenario-family separation, and held-out coverage of benign, subtle, and out-of-scope cases. Use a reviewed subset of the Vietnamese SMS data for the auxiliary baseline and record attribution and sanitization in the README.
+- [x] 3.2 Fit a character n-gram classifier and replay the development chats with the keyword baseline, a single threshold, and the strong-or-accumulated rule. Prioritize a free CPU notebook on Kaggle or Google Colab and verify that a fresh session can run training and export the model. Record timely recall, benign prompt rate, and estimated LLM calls per 100 incoming messages for each setting. Select the setting against the agreed review budget, save the exported weights and metrics outside the runtime, and verify browser and training scores agree on fixed accented, accentless, and abbreviated inputs.
+- [x] 3.3 Run the frozen two-stage pipeline on the held-out chats and report timely trigger recall, benign prompt rate, LLM calls per 100 incoming messages, alert precision and recall, and median review latency. Include sample counts, subtle-case misses, and warnings delayed by the wait between reviews. Confirm the two public replay fixtures are separate and exercise one warning and one reviewed benign result.
 
 ## 4. Person 3 · Contextual review and deployment · November 28–30
 
@@ -27,6 +27,19 @@ All dates are in Vietnam time in 2026. Start the three owner workstreams in para
 ## 5. Integration and submission · November 30–December 3
 
 - [ ] 5.1 All three run the November 30 checkpoint on live Zalo Web with scripted fictional content. Verify capture → local trigger → preview approval → hosted verdict → dismissible in-chat alert. If a Zalo blocker remains, timebox the repair and preserve independent trial through the extension replay, with the live limitation documented.
-- [ ] 5.2 Person 1 publishes the versioned extension ZIP and writes the one-page A4 PDF guide with its online download URL, Developer Mode installation steps, and built-in replay instructions. By December 2, have a teammate use a clean Chrome profile on a separate machine to install it from the guide and verify both replay outcomes against the live endpoint.
+- [ ] 5.2 Person 1 publishes the versioned extension ZIP and writes the at-most-one-page A4 PDF guide leading with the directly usable HTTPS web product URL and trial credentials if required. Include companion extension installation steps if space permits. By December 2, a teammate on a separate machine verifies arbitrary chat input and both example outcomes online without installing anything, then separately verifies extension installation.
 - [ ] 5.3 All three freeze the build and assemble the source ZIP with README, pitch PDF, and MP4 by December 2. Verify the README covers setup, stack, reused assets, open-source libraries, datasets, and AI tools. Check that the pitch leads with how coercion and deception develop across chat messages, presents online kidnapping scams and fraudulent scholarship offers as illustrative examples, and states that the December 3 prototype detects pressure linked to MoMo services. Verify the pitch stays within ten slides and the live-product video stays within three minutes. The video should show a chat warning and a benign review. The slide deck is final once submitted.
 - [ ] 5.4 Submit the guide, source ZIP, pitch PDF, and video before the confirmed December 3 cutoff. Verify the four uploaded files, public download and endpoint access, and submission confirmation.
+
+## 6. Independent online product release gate
+
+- [ ] 6.1 Person 1 builds the web conversation editor with incoming/outgoing turns, shared screening, fixed redacted approval preview, evidence display, dismiss and clear controls; verify edits and clears suppress stale results.
+- [ ] 6.2 Person 3 deploys the single full-stack application on EC2 and connects Bedrock Claude Opus 4.6 with verified model/profile ID, HTTPS, server credentials and public rate limits; verify no transcript persistence and honest timeout/quota states.
+- [ ] 6.3 All three verify online arbitrary-input risky and benign assessments and explicit below-threshold review against live Bedrock from a separate machine; optional examples must run the same pipeline. Record release URL, revision and smoke-test evidence before submission.
+- [ ] 6.4 All three audit the four deliverables against the user-supplied brief: A4 guide <=1 page, source ZIP plus required README declarations, immutable pitch PDF <=10 pages naming target users and Anti-Fraud value, real-running MP4 <=3 minutes. Keep precise submission cutoff separate from the December 3 team target.
+
+## 7. Action-aware integration
+
+- [ ] 7.1 Person 1 integrates action-aware v2 with bounded per-thread pressure/action evidence, exact preview approval and cooldown; verify later low-score action and stale-result suppression in both browser surfaces.
+
+Task 3.3 evidence: reports/v2-evaluation.json, reports/heldout-bedrock-paced.json and reports/replay-v2-smoke.json. Both public replay fixtures qualify automatically under v2, are excluded from train/development and both held-out sets, and return one grounded risk warning and one completed benign review through live Opus 4.6. Approval is simulated in this model-level smoke test; hosted UI and release installation remain tasks 5–7.

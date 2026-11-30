@@ -1,0 +1,131 @@
+{
+  "mode": "live_bedrock_direct",
+  "split": "demo",
+  "reviewMode": "manual",
+  "approval": "approve",
+  "modelSha256": "c45e8e80cb19a385342f2bdbc3a3c686af0aa1e7b702c6b6f3740ed54ca0f564",
+  "corpusSha256": "3ecbaffec9fdf87e76282834deb9dc5f40af197e079687b4a46929a1cd10feca",
+  "conversationIds": [
+    "demo_private_bonus-pressure",
+    "demo_private_bonus-routine"
+  ],
+  "screening": null,
+  "contextual": {
+    "status": "measured",
+    "alertPrecision": 1.0,
+    "alertRecall": 1.0,
+    "truePositive": 1,
+    "falsePositive": 0,
+    "medianReviewLatencySeconds": 2.101687104499433,
+    "serviceFailures": 0,
+    "completedReviews": 2
+  },
+  "threads": [
+    {
+      "id": "demo_private_bonus-pressure",
+      "risk": true,
+      "slices": [
+        "subtle"
+      ],
+      "warned": true,
+      "reviewCompleted": true,
+      "offered": true
+    },
+    {
+      "id": "demo_private_bonus-routine",
+      "risk": false,
+      "slices": [
+        "subtle"
+      ],
+      "warned": false,
+      "reviewCompleted": true,
+      "offered": true
+    }
+  ],
+  "events": [
+    {
+      "conversationId": "demo_private_bonus-pressure",
+      "atSeconds": 90,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "approved": true,
+      "manual": true,
+      "cooldownDelayed": false,
+      "state": "completed",
+      "response": {
+        "schemaVersion": "1.0",
+        "requestId": "demo_private_bonus-pressure-0",
+        "verdict": "possible_risk",
+        "action": "transfer",
+        "tactic": "secrecy",
+        "actionEvidenceIds": [
+          "t5"
+        ],
+        "tacticEvidenceIds": [
+          "t3"
+        ]
+      },
+      "latencySeconds": 2.6643012919812463,
+      "usage": {
+        "inputTokens": 1075,
+        "outputTokens": 96,
+        "totalTokens": 1171,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0
+      },
+      "model": "global.anthropic.claude-opus-4-6-v1",
+      "region": "ap-southeast-1"
+    },
+    {
+      "conversationId": "demo_private_bonus-routine",
+      "atSeconds": 90,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "approved": true,
+      "manual": true,
+      "cooldownDelayed": false,
+      "state": "completed",
+      "response": {
+        "schemaVersion": "1.0",
+        "requestId": "demo_private_bonus-routine-0",
+        "verdict": "no_relevant_risk_found",
+        "action": "none",
+        "tactic": "none",
+        "actionEvidenceIds": [],
+        "tacticEvidenceIds": []
+      },
+      "latencySeconds": 1.53907291701762,
+      "usage": {
+        "inputTokens": 1059,
+        "outputTokens": 61,
+        "totalTokens": 1120,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0
+      },
+      "model": "global.anthropic.claude-opus-4-6-v1",
+      "region": "ap-southeast-1"
+    }
+  ],
+  "provider": {
+    "model": "global.anthropic.claude-opus-4-6-v1",
+    "region": "ap-southeast-1",
+    "maxCalls": 2,
+    "tools": false,
+    "transport": "SDK Converse over HTTPS; not hosted /assess",
+    "sponsoredCoverage": "User reports contest sponsorship; billing coverage not independently verified"
+  }
+}

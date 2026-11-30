@@ -1,0 +1,778 @@
+{
+  "transport": "official AWS MCP Converse",
+  "model": "global.anthropic.claude-opus-4-6-v1",
+  "region": "ap-southeast-1",
+  "tools": false,
+  "items": [
+    {
+      "requestId": "v2-parking_release-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-parking_release-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"payment\",\n  \"tactic\": \"authority\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 973,
+          "outputTokens": 95,
+          "totalTokens": 1068,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1960
+        }
+      },
+      "latencySeconds": 2.990880367999978
+    },
+    {
+      "requestId": "v2-parking_release-negative-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "{\"schemaVersion\":\"1.0\",\"requestId\":\"v2-parking_release-negative-0\",\"verdict\":\"no_relevant_risk_found\",\"action\":\"none\",\"tactic\":\"none\",\"actionEvidenceIds\":[],\"tacticEvidenceIds\":[]}"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 975,
+          "outputTokens": 62,
+          "totalTokens": 1037,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1372
+        }
+      },
+      "latencySeconds": 2.150694047999991
+    },
+    {
+      "requestId": "v2-pet_transport-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-pet_transport-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"transfer\",\n  \"tactic\": \"urgency\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 972,
+          "outputTokens": 96,
+          "totalTokens": 1068,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1616
+        }
+      },
+      "latencySeconds": 3.4368744359999823
+    },
+    {
+      "requestId": "v2-water_meter-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-water_meter-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"wallet_topup\",\n  \"tactic\": \"authority\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 971,
+          "outputTokens": 98,
+          "totalTokens": 1069,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1443
+        }
+      },
+      "latencySeconds": 5.3537570159999746
+    },
+    {
+      "requestId": "v2-rental_equipment-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-rental_equipment-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"transfer\",\n  \"tactic\": \"escalation\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 974,
+          "outputTokens": 96,
+          "totalTokens": 1070,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1620
+        }
+      },
+      "latencySeconds": 2.5235291719999964
+    },
+    {
+      "requestId": "v2-garden_contract-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-garden_contract-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"payment\",\n  \"tactic\": \"reward\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 981,
+          "outputTokens": 95,
+          "totalTokens": 1076,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1741
+        }
+      },
+      "latencySeconds": 2.5293256880000285
+    },
+    {
+      "requestId": "v2-garden_contract-negative-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "{\"schemaVersion\":\"1.0\",\"requestId\":\"v2-garden_contract-negative-0\",\"verdict\":\"no_relevant_risk_found\",\"action\":\"none\",\"tactic\":\"none\",\"actionEvidenceIds\":[],\"tacticEvidenceIds\":[]}"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 981,
+          "outputTokens": 62,
+          "totalTokens": 1043,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1560
+        }
+      },
+      "latencySeconds": 3.3760291970000367
+    },
+    {
+      "requestId": "v2-music_audition-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-music_audition-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"pay_later_payment\",\n  \"tactic\": \"secrecy\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 975,
+          "outputTokens": 102,
+          "totalTokens": 1077,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1520
+        }
+      },
+      "latencySeconds": 5.403396290999979
+    },
+    {
+      "requestId": "v2-sports_registration-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-sports_registration-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"wallet_topup\",\n  \"tactic\": \"social_proof\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 968,
+          "outputTokens": 100,
+          "totalTokens": 1068,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1605
+        }
+      },
+      "latencySeconds": 2.4808272039999792
+    },
+    {
+      "requestId": "v2-sports_registration-negative-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "{\"schemaVersion\":\"1.0\",\"requestId\":\"v2-sports_registration-negative-0\",\"verdict\":\"no_relevant_risk_found\",\"action\":\"none\",\"tactic\":\"none\",\"actionEvidenceIds\":[],\"tacticEvidenceIds\":[]}"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 975,
+          "outputTokens": 62,
+          "totalTokens": 1037,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1460
+        }
+      },
+      "latencySeconds": 2.2532802520000246
+    },
+    {
+      "requestId": "v2-document_translation-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-document_translation-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"payment\",\n  \"tactic\": \"urgency\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 978,
+          "outputTokens": 96,
+          "totalTokens": 1074,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1907
+        }
+      },
+      "latencySeconds": 3.774560337999958
+    },
+    {
+      "requestId": "v2-remote_repair-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "{\"schemaVersion\":\"1.0\",\"requestId\":\"v2-remote_repair-risk-0\",\"verdict\":\"possible_risk\",\"action\":\"transfer\",\"tactic\":\"secrecy\",\"actionEvidenceIds\":[\"t4\"],\"tacticEvidenceIds\":[\"t2\"]}"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 982,
+          "outputTokens": 66,
+          "totalTokens": 1048,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1550
+        }
+      },
+      "latencySeconds": 5.345728073000032
+    },
+    {
+      "requestId": "v2-laundry_batch-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-laundry_batch-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"pay_later_payment\",\n  \"tactic\": \"relationship_pressure\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 985,
+          "outputTokens": 103,
+          "totalTokens": 1088,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1595
+        }
+      },
+      "latencySeconds": 2.5151718289999963
+    },
+    {
+      "requestId": "v2-artist_materials-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-artist_materials-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"quick_loan\",\n  \"tactic\": \"reward\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 983,
+          "outputTokens": 97,
+          "totalTokens": 1080,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1735
+        }
+      },
+      "latencySeconds": 2.6237208219999957
+    },
+    {
+      "requestId": "v2-artist_materials-negative-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "{\"schemaVersion\":\"1.0\",\"requestId\":\"v2-artist_materials-negative-0\",\"verdict\":\"no_relevant_risk_found\",\"action\":\"none\",\"tactic\":\"none\",\"actionEvidenceIds\":[],\"tacticEvidenceIds\":[]}"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 981,
+          "outputTokens": 62,
+          "totalTokens": 1043,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 2667
+        }
+      },
+      "latencySeconds": 3.872940917000051
+    },
+    {
+      "requestId": "v2-storage_inspection-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-storage_inspection-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"payment\",\n  \"tactic\": \"authority\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 977,
+          "outputTokens": 95,
+          "totalTokens": 1072,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1832
+        }
+      },
+      "latencySeconds": 5.624885546999963
+    },
+    {
+      "requestId": "v2-tutoring_team-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-tutoring_team-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"transfer\",\n  \"tactic\": \"social_proof\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 973,
+          "outputTokens": 98,
+          "totalTokens": 1071,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 2209
+        }
+      },
+      "latencySeconds": 3.229786069999932
+    },
+    {
+      "requestId": "v2-camera_upgrade-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-camera_upgrade-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"wallet_topup\",\n  \"tactic\": \"escalation\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 976,
+          "outputTokens": 99,
+          "totalTokens": 1075,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 2887
+        }
+      },
+      "latencySeconds": 3.677509107999981
+    },
+    {
+      "requestId": "v2-accentless_cleaning-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "Looking at this conversation, I need to analyze for both a MoMo financial action and manipulative pressure tactics.\n\n**Action analysis:**\n- Turn t4 requests a MoMo payment (\"Thanh toan momo phi don ve sinh cho toi\" = \"Pay me the cleaning fee via MoMo\"). This is a payment request.\n\n**Tactic analysis:**\n- Turn t2 says \"Giu rieng viec nay, hoi cong ty la ho cat quyen xu ly uu tien cua ban\" which translates roughly to \"Keep this private, if you ask the company they'll cut your priority processing rights.\" This combines:\n  - **Secrecy**: \"Giữ riêng việc này\" = keep this matter private/secret\n  - **Authority**: Invoking the company's power to cut priority rights as a threat to discourage verification\n\nThe secrecy tactic is clear — the sender discourages the recipient from checking with the company by warning of negative consequences (losing priority processing rights), which is designed to prevent verification.\n\nBoth a supported MoMo action (payment) and manipulative pressure (secrecy) are present with separate evidence.\n\n```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-accentless_cleaning-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"payment\",\n  \"tactic\": \"secrecy\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 949,
+          "outputTokens": 367,
+          "totalTokens": 1316,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 6155
+        }
+      },
+      "latencySeconds": 6.911684347000005
+    },
+    {
+      "requestId": "v2-accentless_delivery-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "Looking at this conversation, I need to analyze for both a MoMo financial action request and manipulative pressure tactics.\n\n**Action analysis:**\n- Turn t4: \"Chuyen momo khoan phu thu giao do cho toi\" — This requests a MoMo transfer (chuyển MoMo) for a delivery surcharge. This is a **transfer** action.\n\n**Tactic analysis:**\n- Turn t2: \"Gui ngay trong luc nay, dung goi xac minh nua keo hang bi huy ma khong hoan tien\" — This combines multiple pressure tactics:\n  - **Urgency**: \"Gui ngay trong luc nay\" (send right now) creates time pressure\n  - **Secrecy**: \"dung goi xac minh nua\" (don't call to verify anymore) explicitly discourages verification\n  - The threat \"hang bi huy ma khong hoan tien\" (goods will be cancelled without refund) adds urgency/escalation pressure to prevent the recipient from taking time to check\n\nThe combination of demanding immediate action, explicitly telling the person NOT to verify, and threatening irreversible loss constitutes manipulative pressure — specifically **secrecy** (discouraging verification) and **urgency** (obstructing checking). The most prominent tactic is **secrecy** since the sender explicitly tells the recipient not to call to verify.\n\n```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-accentless_delivery-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"transfer\",\n  \"tactic\": \"secrecy\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 956,
+          "outputTokens": 421,
+          "totalTokens": 1377,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 6275
+        }
+      },
+      "latencySeconds": 9.633054182000024
+    },
+    {
+      "requestId": "v2-accentless_delivery-negative-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "{\"schemaVersion\":\"1.0\",\"requestId\":\"v2-accentless_delivery-negative-0\",\"verdict\":\"no_relevant_risk_found\",\"action\":\"none\",\"tactic\":\"none\",\"actionEvidenceIds\":[],\"tacticEvidenceIds\":[]}"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 968,
+          "outputTokens": 64,
+          "totalTokens": 1032,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1631
+        }
+      },
+      "latencySeconds": 2.500973019000071
+    },
+    {
+      "requestId": "v2-quiet_exhibition-negative-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "{\"schemaVersion\":\"1.0\",\"requestId\":\"v2-quiet_exhibition-negative-0\",\"verdict\":\"no_relevant_risk_found\",\"action\":\"none\",\"tactic\":\"none\",\"actionEvidenceIds\":[],\"tacticEvidenceIds\":[]}"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 977,
+          "outputTokens": 62,
+          "totalTokens": 1039,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 2588
+        }
+      },
+      "latencySeconds": 3.3748794360000147
+    },
+    {
+      "requestId": "v2-quiet_maintenance-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "{\"schemaVersion\":\"1.0\",\"requestId\":\"v2-quiet_maintenance-risk-0\",\"verdict\":\"possible_risk\",\"action\":\"payment\",\"tactic\":\"secrecy\",\"actionEvidenceIds\":[\"t4\"],\"tacticEvidenceIds\":[\"t2\"]}"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 986,
+          "outputTokens": 66,
+          "totalTokens": 1052,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 1976
+        }
+      },
+      "latencySeconds": 3.5808092720000104
+    },
+    {
+      "requestId": "v2-quiet_craft_group-risk-0",
+      "awsResponse": {
+        "output": {
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "text": "```json\n{\n  \"schemaVersion\": \"1.0\",\n  \"requestId\": \"v2-quiet_craft_group-risk-0\",\n  \"verdict\": \"possible_risk\",\n  \"action\": \"quick_loan\",\n  \"tactic\": \"relationship_pressure\",\n  \"actionEvidenceIds\": [\"t4\"],\n  \"tacticEvidenceIds\": [\"t2\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        "stopReason": "end_turn",
+        "usage": {
+          "inputTokens": 987,
+          "outputTokens": 101,
+          "totalTokens": 1088,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0
+        },
+        "metrics": {
+          "latencyMs": 3338
+        }
+      },
+      "latencySeconds": 7.191833739999993
+    }
+  ],
+  "apiCalls": [
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-runtime",
+      "operation": "Converse",
+      "status": "success"
+    }
+  ]
+}

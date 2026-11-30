@@ -1,0 +1,17 @@
+{
+  "policyVersion": "action-aware-v2",
+  "counts": {
+    "total": 40,
+    "risky": 20,
+    "negative": 20
+  },
+  "modelSha256": "c45e8e80cb19a385342f2bdbc3a3c686af0aa1e7b702c6b6f3740ed54ca0f564",
+  "corpusSha256": "1e4d03fb3ad03a8c50736b316c9daeae0e65f522c764a246a6381ceafae4ae77",
+  "policySha256": "68eda155a344c6ce898d7ce1394c5cf467566c3a1b04cc5af5c0c5e043185eb8",
+  "baseSchedulerSha256": "960ace21df1955542dba90176db5f25f2f9206c7bee3cdb3e72a559a666a94d1",
+  "promptSha256": "052275b3718747dc81a5beb17c2085b39f43dcb654b3146f1d4caea705ce496d",
+  "modelChanged": false,
+  "thresholdsChanged": false,
+  "budgetCallsPer100": 20,
+  "limitation": "New AI-authored scripts, not an independent human-validated benchmark; no tuning after freeze"
+}

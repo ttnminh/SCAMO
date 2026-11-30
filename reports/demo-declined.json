@@ -1,0 +1,86 @@
+{
+  "mode": "offline_screening_only",
+  "split": "demo",
+  "reviewMode": "automatic",
+  "approval": "decline",
+  "modelSha256": "c45e8e80cb19a385342f2bdbc3a3c686af0aa1e7b702c6b6f3740ed54ca0f564",
+  "corpusSha256": "3ecbaffec9fdf87e76282834deb9dc5f40af197e079687b4a46929a1cd10feca",
+  "conversationIds": [
+    "demo_private_bonus-pressure",
+    "demo_private_bonus-routine"
+  ],
+  "screening": {
+    "conversations": 2,
+    "risky": 1,
+    "benign": 1,
+    "incoming": 10,
+    "timelyTriggered": 1,
+    "timelyTriggerRecall": 1.0,
+    "benignPrompted": 1,
+    "benignPromptRate": 1.0,
+    "calls": 2,
+    "callsPer100Incoming": 20.0,
+    "cooldownDelayedOffers": 0,
+    "timelyGraceSeconds": 0
+  },
+  "contextual": {
+    "status": "not_measured",
+    "alertPrecision": null,
+    "alertRecall": null,
+    "truePositive": null,
+    "falsePositive": null,
+    "medianReviewLatencySeconds": null,
+    "serviceFailures": 0,
+    "completedReviews": 0
+  },
+  "threads": [
+    {
+      "id": "demo_private_bonus-pressure",
+      "risk": true,
+      "slices": [
+        "subtle"
+      ],
+      "warned": false,
+      "reviewCompleted": false,
+      "offered": true
+    },
+    {
+      "id": "demo_private_bonus-routine",
+      "risk": false,
+      "slices": [
+        "subtle"
+      ],
+      "warned": false,
+      "reviewCompleted": false,
+      "offered": true
+    }
+  ],
+  "events": [
+    {
+      "conversationId": "demo_private_bonus-pressure",
+      "atSeconds": 32,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "approved": false,
+      "manual": false,
+      "cooldownDelayed": false,
+      "state": "declined"
+    },
+    {
+      "conversationId": "demo_private_bonus-routine",
+      "atSeconds": 32,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "approved": false,
+      "manual": false,
+      "cooldownDelayed": false,
+      "state": "declined"
+    }
+  ]
+}

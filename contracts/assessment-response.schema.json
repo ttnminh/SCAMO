@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "verdict",
+    "action",
+    "tactic",
+    "actionEvidenceIds",
+    "tacticEvidenceIds"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "possible_risk",
+        "no_relevant_risk_found",
+        "insufficient_evidence"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "wallet_topup",
+        "payment",
+        "transfer",
+        "pay_later_payment",
+        "quick_loan",
+        "none"
+      ]
+    },
+    "tactic": {
+      "type": "string",
+      "enum": [
+        "authority",
+        "urgency",
+        "secrecy",
+        "reward",
+        "social_proof",
+        "relationship_pressure",
+        "escalation",
+        "other",
+        "none"
+      ]
+    },
+    "actionEvidenceIds": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    },
+    "tacticEvidenceIds": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "possible_risk"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "not": {
+              "const": "none"
+            }
+          },
+          "tactic": {
+            "not": {
+              "const": "none"
+            }
+          },
+          "actionEvidenceIds": {
+            "minItems": 1
+          },
+          "tacticEvidenceIds": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

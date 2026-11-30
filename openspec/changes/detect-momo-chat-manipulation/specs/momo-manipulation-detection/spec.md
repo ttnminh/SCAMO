@@ -7,7 +7,7 @@ Help Vietnamese users recognize psychological manipulation that develops across 
 ## ADDED Requirements
 
 ### Requirement: Message screening and contextual review
-The extension SHALL score each captured incoming message locally and allow a strong signal or accumulated weaker signals to qualify for contextual review. It SHALL combine nearby triggers and limit each thread to one pending offer or in-flight review. It SHALL show the exact redacted preview, capped at 20 messages from the same thread, and obtain confirmation before sending it.
+The extension SHALL score each captured incoming message locally and retain a strong signal or accumulated weaker signals as pressure candidates; contextual review additionally requires an incoming supported MoMo action candidate in the retained context. It SHALL combine nearby triggers and limit each thread to one pending offer or in-flight review. It SHALL show the exact redacted preview, capped at 20 messages from the same thread, and obtain confirmation before sending it.
 
 #### Scenario: Isolated weak signal
 - **WHEN** a message has a weak signal and the recent messages do not collectively qualify
@@ -15,7 +15,7 @@ The extension SHALL score each captured incoming message locally and allow a str
 
 #### Scenario: Weak signals accumulate
 - **WHEN** distinct recent messages collectively meet the criteria for contextual review
-- **THEN** the extension can offer one review of the bounded conversation window even if no individual message meets the strong-signal threshold
+- **THEN** the extension retains a pressure candidate even if no individual message meets the strong-signal threshold, and can offer one review once an incoming supported MoMo action candidate is also visible
 
 #### Scenario: Trigger with context
 - **WHEN** the classifier triggers and the user confirms review of the redacted preview
@@ -61,9 +61,42 @@ The extension SHALL distinguish insufficient evidence and service failure from a
 - **WHEN** the reviewer cannot substantiate both pressure and the requested action
 - **THEN** the extension reports that evidence is insufficient without issuing a manipulation warning or declaring the chat safe
 
-### Requirement: Independent extension trial
-The release SHALL provide a downloadable unpacked-installation ZIP and a built-in trial that replays fictional Vietnamese conversations through the same classifier and hosted review path used for live chat. The trial SHALL work without a Zalo account or access to a team member’s machine.
+### Requirement: Independent online assessment
+The release SHALL provide an HTTPS web product accepting user-entered ordered incoming and outgoing chat text, with optional fictional examples, shared screening, explicit redacted-preview approval and live contextual assessment. It SHALL work without a Zalo account, extension installation or team machine. Users SHALL be able to request review explicitly below the automatic screening threshold. The extension ZIP and built-in replay SHALL remain available as companion features.
 
-#### Scenario: Judge tries the published build
-- **WHEN** a judge extracts the published ZIP, loads the folder in Chrome Developer Mode, and runs the built-in examples
-- **THEN** the judge can see a warning for a seeded risky conversation and a completed result without a warning for a benign conversation
+#### Scenario: Independent arbitrary-input use
+- **WHEN** a judge opens the published URL on a separate machine and enters a new conversation of at most 20 turns
+- **THEN** the judge can approve its redacted preview and receive a live evidence-backed assessment rather than a preset result
+
+#### Scenario: Input edited during assessment
+- **WHEN** the user edits or clears web input while review is pending
+- **THEN** the prior response cannot be rendered as an assessment of the new input
+
+#### Scenario: Optional examples
+- **WHEN** a judge selects a fictional risky or benign example
+- **THEN** the same model and hosted assessment pipeline runs on demand and the example is labeled fictional
+
+### Requirement: Assessment integrity and privacy
+The system SHALL validate request versions, unique turn IDs, bounded enums and evidence references. A risk verdict SHALL contain both supported MoMo action evidence and pressure evidence. It SHALL send only approved redacted turns, keep credentials server-side, disable transcript logging and persistence, and enforce payload, timeout, rate and spend limits. It SHALL never open chat links or give the reviewer tools.
+
+#### Scenario: Invalid evidence or service failure
+- **WHEN** a response references absent evidence, fails schema validation, exceeds time limits or encounters a quota limit
+- **THEN** the interface reports unavailable assessment without a risk warning or a safe verdict
+
+#### Scenario: Declined private payload
+- **WHEN** the user declines the exact redacted preview
+- **THEN** no transcript is transmitted for review
+
+### Requirement: Contest-ready delivery
+The release SHALL identify Vietnamese individuals as target users and Anti-Fraud as its contest category, with AI central to live assessment. Submission SHALL contain a guide PDF of at most one A4 page with directly usable product URL and credentials if needed, complete source ZIP with README declaring execution instructions, technologies, existing assets, open-source libraries and AI tools, an immutable-after-submission pitch PDF of at most ten pages describing users, problem and solution, and a real-running product MP4 of at most three minutes.
+
+#### Scenario: Submission audit
+- **WHEN** the release is prepared for submission
+- **THEN** all four files meet their format and size-in-pages or duration constraints, and the guide URL supports independent live use
+
+### Requirement: Action-aware automatic review
+Automatic review SHALL require retained incoming pressure evidence and an incoming supported MoMo action candidate. A new action candidate after pressure SHALL count as new evidence even with a low local score. Candidate matching SHALL only offer contextual review, not establish fraud. Existing preview approval, cooldown and thread isolation SHALL apply.
+
+#### Scenario: Later financial request
+- **WHEN** a low-score incoming MoMo request follows retained qualifying pressure
+- **THEN** a new approved preview can include both turns without reusing an already displayed preview

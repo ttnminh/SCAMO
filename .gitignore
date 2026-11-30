@@ -1,0 +1,10 @@
+.DS_Store
+*.pdf
+.venv/
+__pycache__/
+
+.venv-ml/
+.ipynb_checkpoints/
+
+.playwright-cli/
+.agents/

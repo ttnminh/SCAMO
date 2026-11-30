@@ -1,0 +1,7 @@
+{
+  "n": 16,
+  "accuracy": 0.8125,
+  "evaluation": "4-fold grouped by normalized exact text; tiny convenience sample, near-duplicates remain a limitation",
+  "uniqueGroups": 15,
+  "usedInMainModel": false
+}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Screening inference parity</title>
+<body><pre id="result">Running browser inference checks…</pre>
+<script type="module">
+import {score} from './inference.mjs';
+try {
+  const model=await (await fetch('../artifacts/screening-model.json')).json();
+  const vectors=await (await fetch('../artifacts/inference-vectors.json')).json();
+  let maxError=0;
+  for (const v of vectors) {
+    const actual=score(model,v.text);
+    maxError=Math.max(maxError,Math.abs(actual-v.expectedScore));
+    if (Math.abs(actual-v.expectedScore)>1e-6) throw Error('score mismatch');
+    for (const threshold of [model.trigger.strong,model.trigger.weak]) {
+      if ((actual>=threshold)!==(v.expectedScore>=threshold)) throw Error('threshold mismatch');
+    }
+  }
+  document.querySelector('#result').textContent=JSON.stringify({passed:true,vectors:vectors.length,maxError,tolerance:1e-6,userAgent:navigator.userAgent});
+} catch (e) { document.querySelector('#result').textContent=JSON.stringify({passed:false,error:String(e)}); }
+</script></body></html>
