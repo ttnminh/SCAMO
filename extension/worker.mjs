@@ -4,6 +4,8 @@ const endpoint = __SCAMO_ENDPOINT__;
 const ttl = 30 * 60 * 1000;
 const requests = new Map();
 const storage = chrome.storage.session;
+let visionCreating;
+let visionBusy = false;
 
 function fresh(context) {
   return context?.turns?.filter(turn => Date.now() - turn.at < ttl) ?? [];
@@ -32,6 +34,26 @@ async function handle(message, sender) {
     }
   }
   if (!fromZalo) return undefined;
+  if (message.type === 'scan-image' && !visionBusy) {
+    const r = message.rect; const v = message.viewport;
+    if (!r || !v || ![r.x,r.y,r.width,r.height,v.width,v.height].every(Number.isFinite)
+        || r.x < 0 || r.y < 0 || r.width < 32 || r.height < 32 || v.width <= 0 || v.height <= 0
+        || r.x+r.width > v.width+1 || r.y+r.height > v.height+1) return { error: true };
+    visionBusy = true;
+    try {
+      const [active] = await chrome.tabs.query({ active: true, windowId: sender.tab.windowId });
+      if (active?.id !== sender.tab.id) return { error: true };
+      if (!await chrome.offscreen.hasDocument()) {
+        visionCreating ??= chrome.offscreen.createDocument({ url: 'vision.html', reasons: ['WORKERS'], justification: 'Decode QR and OCR chat image crops locally without uploading images.' }).finally(() => { visionCreating = undefined; });
+        await visionCreating;
+      }
+      const image = await chrome.tabs.captureVisibleTab(sender.tab.windowId, { format: 'png' });
+      await chrome.tabs.sendMessage(sender.tab.id, { type: 'scamo-image-captured' });
+      const [stillActive] = await chrome.tabs.query({ active: true, windowId: sender.tab.windowId });
+      if (stillActive?.id !== sender.tab.id) return { error: true };
+      return await chrome.runtime.sendMessage({ target: 'scamo-vision', image, rect: r, viewport: v });
+    } finally { visionBusy = false; }
+  }
   if (message.type === 'load') {
     const context = (await storage.get(key))[key];
     if (context?.thread === message.thread) return { ...context, turns: fresh(context) };

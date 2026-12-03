@@ -14,7 +14,7 @@ The repository contains the screening model, datasets, contracts and reference e
 
 **Non-Goals**
 
-- Historical sync, attachment or image analysis, or direct access to chat service internals.
+- Historical sync, hidden attachment retrieval, or direct access to chat service internals.
 - Model tools, external browsing, sending chat replies, or performing financial actions.
 - Native chat clients, wallet integration, and population-level fraud accuracy claims.
 
@@ -79,3 +79,7 @@ Deploy the Next.js application and HTTPS review endpoint; verify arbitrary user-
 ## Approved action-aware scheduling revision
 
 Automatic pressure signals stay local until a supported incoming MoMo financial-action candidate is also present in retained context. A later low-score action counts as new review evidence. The separate v2 scheduler preserves the v1 model and prompt and is evaluated on new frozen data; action candidates alone never create warnings.
+
+## Visible image extraction (December 3 revision)
+
+After activation, process bounded visible chat-image crops locally through packaged OCR and QR decoding in an offscreen document. Include extracted uncertain text in the approval preview, not raw images or raw QR payloads. Decoded payment QR is an additional review-offer path even below the pressure threshold; it does not establish risk or MoMo identity. Validate current tab/thread and discard stale extraction. See docs/extension-review-dec03.md for limits and live-installation checks.

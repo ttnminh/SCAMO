@@ -19,6 +19,8 @@ function onScreen(node, frame) {
 function mount() {
   const host = element('div');
   host.id = 'scamo-companion';
+  const restorePanel = message => { if (message.type === 'scamo-image-captured') host.style.visibility = ''; };
+  chrome.runtime.onMessage.addListener(restorePanel);
   const shadow = host.attachShadow({ mode: 'closed' });
   const style = element('style', `
     :host { position:fixed; top:72px; right:16px; z-index:2147483646; max-width:min(360px,92vw); font:14px system-ui,sans-serif; }
@@ -40,6 +42,9 @@ function mount() {
   let epoch = 0;
   let identityTimer;
   let sequence = 0;
+  let imageScanning = false;
+  let imageTimer;
+  let imageRetryAt = 0;
   let seen = new Set();
   let cleared;
   let queue = Promise.resolve();
@@ -96,20 +101,70 @@ function mount() {
       review.add({ id: envelope.messageKey, role: envelope.direction, text: envelope.text });
       updated = true;
     }
+    clearTimeout(imageTimer);
+    imageTimer = setTimeout(scanImages, 600);
     if (updated) {
       renderScreeningStatus(screening, review.turns, model.trigger);
       persist();
     }
   }
 
+  async function scanImages() {
+    if (!thread || imageScanning || Date.now() < imageRetryAt) return;
+    imageScanning = true;
+    const generation = epoch;
+    try {
+      const snapshot = threadSnapshot(document);
+      if (threadState(snapshot, thread) !== 'same') return;
+      const images = [...snapshot.list.querySelectorAll('.chat-message img')].filter(image =>
+        image.complete && image.naturalWidth >= 96 && image.naturalHeight >= 96
+        && image.getBoundingClientRect().width >= 96 && image.getBoundingClientRect().height >= 96 && onScreen(image, snapshot.frame));
+      for (const image of images.slice(0, 8)) {
+        if (!thread || generation !== epoch) break;
+        const row = image.closest('.chat-message');
+        if (!row.id) continue;
+        const id = row.id + ':image:' + [...row.querySelectorAll('img')].indexOf(image);
+        if (seen.has(id)) continue;
+        const rect = image.getBoundingClientRect();
+        if (rect.left < 0 || rect.top < 0 || rect.right > innerWidth || rect.bottom > innerHeight) continue;
+        if (threadState(threadSnapshot(document), thread) !== 'same') break;
+        const source = image.currentSrc;
+        status.textContent = 'Đang đọc ảnh/QR cục bộ; ảnh không được gửi lên máy chủ…';
+        host.style.visibility = 'hidden';
+        const restoreTimer = setTimeout(() => { host.style.visibility = ''; }, 1500);
+        let extracted;
+        try {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          extracted = await send('scan-image', { rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height }, viewport: { width: innerWidth, height: innerHeight } });
+        } finally { clearTimeout(restoreTimer); host.style.visibility = ''; }
+        if (!thread || generation !== epoch || !image.isConnected || image.currentSrc !== source
+            || threadState(threadSnapshot(document), thread) !== 'same') break;
+        if (!extracted || extracted.error) { imageRetryAt = Date.now() + 10000; status.textContent = 'Chưa đọc được ảnh. Cuộn để hiện trọn ảnh rồi bấm Quét ảnh/QR.'; break; }
+        const after = image.getBoundingClientRect();
+        if (Math.abs(after.x - rect.x) > 2 || Math.abs(after.y - rect.y) > 2) continue;
+        seen.add(id);
+        if (seen.size > 200) seen.delete(seen.values().next().value);
+        review.add({ id, role: row.classList.contains('me') ? 'outgoing' : 'incoming', text: extracted.text, visualAction: extracted.visualAction });
+        renderScreeningStatus(screening, review.turns, model.trigger);
+        persist();
+        status.textContent = extracted.ocrUnavailable ? 'Đã kiểm tra QR; OCR chưa khả dụng. Có thể quét lại sau.' : 'Đang theo dõi hội thoại; ảnh đã được đọc cục bộ.';
+      }
+    } catch {
+      imageRetryAt = Date.now() + 10000;
+      if (thread && generation === epoch) status.textContent = 'Đọc ảnh chưa khả dụng. Thử Quét ảnh/QR sau ít giây.';
+    } finally { imageScanning = false; }
+  }
+
   function pause(message = 'ScaMo đang tạm dừng.') {
     persist();
     epoch += 1;
+    clearTimeout(imageTimer);
     clearTimeout(identityTimer);
     identityTimer = undefined;
     thread = undefined;
     observer.disconnect();
     document.removeEventListener('scroll', scan, true);
+    document.removeEventListener('load', scan, true);
     review.clear();
     status.textContent = message;
     activate.disabled = false;
@@ -138,8 +193,9 @@ function mount() {
       seen = new Set(review.turns.map(turn => turn.id));
       if (cleared?.thread === selected.key) for (const id of cleared.ids) seen.add(id);
       sequence = context?.sequence ?? 0;
-      observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'data-id', 'data-ava-uid', 'id'] });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'data-id', 'data-ava-uid', 'id', 'src'] });
       document.addEventListener('scroll', scan, true);
+      document.addEventListener('load', scan, true);
       status.textContent = 'Đang theo dõi hội thoại đã chọn.';
       renderScreeningStatus(screening, review.turns, model.trigger);
       scan();
@@ -148,12 +204,13 @@ function mount() {
     }
   });
 
-  panel.append(status, activate, button('Tạm dừng', () => pause()), button('Xóa nội dung', () => {
+  panel.append(status, activate, button('Tạm dừng', () => pause()), button('Quét ảnh/QR', () => scanImages()), button('Xóa nội dung', () => {
     if (lastThread) cleared = { thread: lastThread, ids: new Set(seen) };
     pause();
     queue = queue.catch(() => {}).then(() => send('clear'));
   }), button('Đóng', () => {
     pause();
+    chrome.runtime.onMessage.removeListener(restorePanel);
     host.remove();
   }), screening, results);
   mountReview(results, review);

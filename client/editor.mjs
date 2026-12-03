@@ -11,7 +11,7 @@ export function mountEditor(root, review, fixtures) {
   const examples = element('select');
   examples.setAttribute('aria-label', 'Hội thoại mẫu');
   examples.add(new Option('Chọn hội thoại mẫu', ''));
-  fixtures.forEach((fixture, index) => examples.add(new Option('Hội thoại mẫu ' + (index + 1), String(index))));
+  fixtures.forEach((fixture, index) => examples.add(new Option(fixture.title || 'Hội thoại mẫu ' + (index + 1), String(index))));
   examples.addEventListener('change', () => {
     if (examples.value !== '') reset(fixtures[Number(examples.value)].turns);
   });

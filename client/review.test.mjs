@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import model from '../artifacts/screening-model.json' with { type: 'json' };
 import replay from '../data/public-replay.json' with { type: 'json' };
+import demos from '../data/demo-scenarios-dec03.json' with { type: 'json' };
 import { score } from '../training/inference.mjs';
 import { redact, Review, windowMs } from './review.mjs';
 
@@ -17,6 +18,18 @@ test('both public fixtures offer review without accessing fixture labels', conte
     context.mock.timers.tick(2000);
     assert.equal(review.state.status, 'preview');
     assert.ok(review.state.request.turns.every(turn => Object.keys(turn).length === 3));
+    review.clear();
+  }
+});
+
+test('gift and urgent-loan demo scripts qualify through the real local screener', context => {
+  clock(context);
+  for (const fixture of demos.fixtures) {
+    const review = new Review(model);
+    review.replace(fixture.turns);
+    context.mock.timers.tick(2000);
+    assert.equal(review.state.status, 'preview', fixture.id);
+    assert.ok(review.state.request.turns.some(turn => /MoMo/.test(turn.text)));
     review.clear();
   }
 });
@@ -96,4 +109,27 @@ test('risk evidence must reference the approved request', async context => {
   await review.approve();
   assert.equal(review.state.status, 'unavailable');
   review.clear();
+});
+
+test('incoming payment QR offers review without a keyword or pressure override verdict', context => {
+  clock(context);
+  const review = new Review(model);
+  review.add({ id: 'qr', role: 'incoming', text: '[Ảnh: QR thanh toán ngân hàng]', visualAction: 'bank_transfer' });
+  context.mock.timers.tick(2000);
+  assert.equal(review.state.status, 'preview');
+  assert.equal(review.state.request.turns[0].visualAction, undefined);
+  assert.equal(review.state.result, undefined);
+  review.clear();
+});
+
+test('outgoing QR and unrecognized visual flags never trigger', context => {
+  clock(context);
+  const review = new Review(model);
+  review.add({ id: 'out', role: 'outgoing', text: 'QR', visualAction: 'momo_transfer' });
+  review.add({ id: 'invalid', role: 'incoming', text: 'QR', visualAction: 'arbitrary' });
+  context.mock.timers.tick(2000);
+  assert.equal(review.state.status, 'idle');
+  review.availableAt = Date.now() + 60000;
+  review.clear();
+  assert.equal(review.availableAt, 0);
 });

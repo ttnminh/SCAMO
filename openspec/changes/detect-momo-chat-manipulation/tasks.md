@@ -45,3 +45,8 @@ All dates are in Vietnam time in 2026. Start the three owner workstreams in para
 Task 3.3 evidence: reports/v2-evaluation.json, reports/heldout-bedrock-paced.json and reports/replay-v2-smoke.json. Both public replay fixtures qualify automatically under v2, are excluded from train/development and both held-out sets, and return one grounded risk warning and one completed benign review through live Opus 4.6. Approval is simulated in this model-level smoke test; hosted UI and release installation remain tasks 5–7.
 
 The local Next.js editor passed Chromium checks for manual and automatic review, the exact redacted request, evidence display, dismissal, unavailable service, and invalidation of delayed responses after editing or clearing. The MV3 extension loaded in isolated Chromium. A synthetic Zalo DOM verified incoming and outgoing capture, re-render and reload deduplication, thread-switch pause and clear. See `docs/development.md` for packaging. Live two-account Zalo capture, installation on the recording machine for recording, hosted `/assess`, public ZIP publication, and the A4 guide with its verified HTTPS URL still require release evidence.
+
+## 8. Visible image and QR support
+
+- [x] 8.1 Package local QR decoding and Vietnamese/English OCR; add guarded visible-image capture, preview integration and payment-candidate tests.
+- [ ] 8.2 Verify the installed MV3 build on live Zalo with fictional incoming images, offscreen loading, thread changes and declined previews; record configured endpoint and version.

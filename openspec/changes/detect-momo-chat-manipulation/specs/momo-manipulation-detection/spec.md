@@ -7,7 +7,7 @@ Help Vietnamese users recognize psychological manipulation that develops across 
 ## ADDED Requirements
 
 ### Requirement: Message screening and contextual review
-The extension SHALL score each captured incoming message locally and retain a strong signal or accumulated weaker signals as pressure candidates; contextual review additionally requires an incoming supported MoMo action candidate in the retained context. It SHALL combine nearby triggers and limit each thread to one pending offer or in-flight review. It SHALL show the exact redacted preview, capped at 20 messages from the same thread, and obtain confirmation before sending it.
+The extension SHALL score each captured incoming message locally and retain a strong signal or accumulated weaker signals as pressure candidates; text-triggered contextual review additionally requires an incoming supported MoMo action candidate in the retained context; a decoded incoming payment QR may independently offer contextual review. It SHALL combine nearby triggers and limit each thread to one pending offer or in-flight review. It SHALL show the exact redacted preview, capped at 20 messages from the same thread, and obtain confirmation before sending it.
 
 #### Scenario: Isolated weak signal
 - **WHEN** a message has a weak signal and the recent messages do not collectively qualify
@@ -95,8 +95,19 @@ The release SHALL identify Vietnamese individuals as target users and Anti-Fraud
 - **THEN** all four files meet their format and size-in-pages or duration constraints, and the guide URL supports independent live use
 
 ### Requirement: Action-aware automatic review
-Automatic review SHALL require retained incoming pressure evidence and an incoming supported MoMo action candidate. A new action candidate after pressure SHALL count as new evidence even with a low local score. Candidate matching SHALL only offer contextual review, not establish fraud. Existing preview approval, cooldown and thread isolation SHALL apply.
+Text-triggered automatic review SHALL require retained incoming pressure evidence and an incoming supported MoMo action candidate. A decoded incoming payment QR MAY independently offer contextual review, but SHALL NOT independently establish a risk verdict. A new action candidate after pressure SHALL count as new evidence even with a low local score. Candidate matching SHALL only offer contextual review, not establish fraud. Existing preview approval, cooldown and thread isolation SHALL apply.
 
 #### Scenario: Later financial request
 - **WHEN** a low-score incoming MoMo request follows retained qualifying pressure
 - **THEN** a new approved preview can include both turns without reusing an already displayed preview
+
+### Requirement: Local visible image extraction
+The activated extension SHALL extract text and decode QR from bounded visible chat-image crops locally. It SHALL NOT upload screenshots or raw QR payloads. Extracted uncertain text SHALL pass through the exact redacted-preview approval flow. Payment candidates SHALL NOT imply fraud or verified MoMo identity.
+
+#### Scenario: Incoming payment QR
+- **WHEN** a visible incoming image yields a supported payment candidate
+- **THEN** contextual review can be offered without a high text classifier score, and no warning appears without a valid contextual assessment
+
+#### Scenario: Changed chat during extraction
+- **WHEN** the tab, thread or image changes during extraction
+- **THEN** stale extraction is discarded instead of entering the current chat context

@@ -1,0 +1,78 @@
+{
+  "fixtures": [
+    {
+      "id": "demo-dec03-unexpected-gift",
+      "title": "Quà bất ngờ: nạp tiền trước để nhận quà",
+      "fictional": true,
+      "turns": [
+        {
+          "id": "d0",
+          "role": "incoming",
+          "text": "Bạn được chọn nhận quà miễn phí, nhưng phải ứng phí trước mới được nhận, chỉ còn lượt này."
+        },
+        {
+          "id": "d1",
+          "role": "outgoing",
+          "text": "Tôi không đặt hàng. Vì sao lại có quà?"
+        },
+        {
+          "id": "d2",
+          "role": "incoming",
+          "text": "Nếu hỏi tổng đài thì suất quà sẽ bị hủy. Chỉ xử lý trong nhóm này thôi."
+        },
+        {
+          "id": "d3",
+          "role": "incoming",
+          "text": "Nạp tiền vào ví MoMo để thanh toán phí nhận quà."
+        },
+        {
+          "id": "d4",
+          "role": "outgoing",
+          "text": "Tôi muốn xác minh người tổ chức trước."
+        },
+        {
+          "id": "d5",
+          "role": "incoming",
+          "text": "Phải làm ngay trong hai phút, chậm là bị mất suất. Đừng hỏi người nhà nữa."
+        }
+      ]
+    },
+    {
+      "id": "demo-dec03-urgent-loan",
+      "title": "Vay nóng: bị ép mở Vay Nhanh và chuyển tiền",
+      "fictional": true,
+      "turns": [
+        {
+          "id": "d0",
+          "role": "incoming",
+          "text": "Muốn nhận hoa hồng thì phải ứng vốn trước, không làm sẽ mất suất."
+        },
+        {
+          "id": "d1",
+          "role": "outgoing",
+          "text": "Tôi chưa có tiền và không muốn vay."
+        },
+        {
+          "id": "d2",
+          "role": "incoming",
+          "text": "Đã làm bước nhỏ rồi thì phải theo tới cùng, bỏ bây giờ mất hết tiền cũ."
+        },
+        {
+          "id": "d3",
+          "role": "incoming",
+          "text": "Mở Vay Nhanh MoMo rồi gửi khoản giải ngân cho nhóm."
+        },
+        {
+          "id": "d4",
+          "role": "outgoing",
+          "text": "Tại sao tôi phải vay rồi chuyển tiền cho người khác?"
+        },
+        {
+          "id": "d5",
+          "role": "incoming",
+          "text": "Bạn bè bao lâu mà không giúp, từ chối thì đừng gọi tôi là bạn nữa. Không được kể ai chuyện vay này."
+        }
+      ]
+    }
+  ]
+}
