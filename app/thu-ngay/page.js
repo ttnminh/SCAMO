@@ -79,7 +79,7 @@ export default function Page() {
             </article>
           ))}
           <p className={e.status} data-anim="step">
-            Dịch vụ đánh giá ngữ cảnh chưa được kết nối. Cho đến khi kết nối, trang hiện “Dịch vụ đánh giá hiện không khả dụng” thay cho kết luận.
+            Bạn quyết định nội dung gửi đi. Chỉ bản xem trước đã được bạn đồng ý mới được gửi đến DeepSeek để đánh giá.
           </p>
           <a className={`${s.btn} ${s.btnGhost}`} href="/#tai-ve" data-anim="step">Cài tiện ích cho Zalo Web →</a>
         </aside>

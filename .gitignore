@@ -1,14 +1,46 @@
-.DS_Store
-*.pdf
-.venv/
-__pycache__/
+# Local secrets and Cloudflare state
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
 
+# Dependencies and Python environments
+node_modules/
+.venv/
 .venv-ml/
+__pycache__/
+*.py[cod]
 .ipynb_checkpoints/
 
-.playwright-cli/
-.agents/
-node_modules/
+# Generated builds and extension downloads
 .next/
+out/
 dist/
-public/downloads/
+/public/downloads/
+*.tsbuildinfo
+next-env.d.ts
+
+# Temporary browser runs; retained evidence belongs in reports/
+.playwright-cli/
+/output/
+coverage/
+.nyc_output/
+
+# This repository uses npm and package-lock.json
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
+
+# Machine-local files and logs
+.DS_Store
+*.log
+*.tmp
+*.swp
+*~
+.agents/
+
+# Local reference and export documents
+*.pdf
+reports/

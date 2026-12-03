@@ -1,13 +1,12 @@
-:root { color-scheme: light; font: 16px system-ui, sans-serif; color: #29172d; background: #fff6fa; }
-body { margin: 0; }
-main { max-width: 52rem; padding: clamp(1rem, 5vw, 4rem); margin: auto; }
-header { border-bottom: 1px solid #e9cbd9; margin-bottom: 1.5rem; }
-h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: .2em 0; line-height: 1; }
-header p:first-child { color: #9a175d; font-weight: 700; }
-button, select, textarea { font: inherit; border: 1px solid #9a557a; border-radius: .5rem; padding: .55rem .7rem; }
-button, select { margin: .2rem; background: white; color: #521c39; }
-button:enabled { cursor: pointer; }
-button:disabled { opacity: .55; }
-.turn { display: flex; align-items: start; flex-wrap: wrap; gap: .4rem; padding-block: .6rem; }
-textarea { flex: 1 1 12rem; min-height: 3rem; resize: vertical; }
-section:not(:empty) { padding: 1rem; border: 1px solid #e9cbd9; background: white; border-radius: .75rem; overflow-wrap: anywhere; }
+@import url("popup.css");
+body { width:auto; padding:24px; background:#fff4f9; background-image:radial-gradient(#1112 1px,transparent 1px); background-size:22px 22px; }
+main { max-width:860px; margin:auto; padding:24px; background:white; border:3px solid #111; border-radius:14px; box-shadow:6px 6px #111; }
+header { border-bottom:3px solid #111; padding-bottom:20px; margin-bottom:20px; }
+header p { color:#a50064; font-weight:900; font-size:24px; margin:0; }
+h1 { font-size:32px; line-height:1.2; margin:10px 0; }
+button,select,textarea { font:inherit; border:2px solid #111; border-radius:8px; padding:10px; }
+button,select { margin:4px; }
+select { background:#ffe45c; max-width:100%; }
+.turn { display:flex; flex-wrap:wrap; align-items:start; gap:8px; padding:10px 0; }
+textarea { flex:1 1 280px; min-height:80px; resize:vertical; background:#fff4f9; }
+section:not(:empty) { border-top:3px solid #111; margin-top:20px; padding-top:8px; overflow-wrap:anywhere; }

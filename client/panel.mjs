@@ -13,23 +13,53 @@ export function button(text, action) {
 
 export function mountReview(container, review) {
   container.setAttribute('aria-live', 'polite');
-  return review.subscribe(({ status, request, result }) => {
+  return review.subscribe(({ status, request, result, code, note }) => {
     container.replaceChildren();
     if (status === 'idle') return;
+    if (status === 'preparing') {
+      container.append(element('p', 'Đang bổ sung nội dung ảnh trước khi duyệt…'));
+      return;
+    }
     if (status === 'loading') {
       container.append(element('p', 'Đang đánh giá nội dung bạn đã duyệt…'));
       return;
     }
     if (status === 'preview') {
       container.append(element('h2', 'Duyệt nội dung gửi đi'), element('p', 'Chỉ các tin nhắn bên dưới sẽ được gửi khi bạn đồng ý.'));
+      if (note) container.append(element('p', note));
       const list = element('ol');
       for (const turn of request.turns) {
         list.append(element('li', (turn.role === 'incoming' ? 'Người kia: ' : 'Bạn: ') + turn.text));
       }
-      container.append(list, button('Đồng ý gửi', () => review.approve()), button('Từ chối', () => review.dismiss()));
+      const consent = element('label'); consent.className = 'consent';
+      const checkbox = document.createElement('input'); checkbox.type = 'checkbox';
+      consent.append(checkbox, element('span', 'Tôi đồng ý gửi các tin nhắn trên đến DeepSeek (dịch vụ AI bên thứ ba) để đánh giá. Nội dung có thể còn tên riêng.'));
+      const approve = button('Đồng ý gửi', () => { if (checkbox.checked) review.approve(); });
+      approve.disabled = true;
+      checkbox.addEventListener('change', () => { approve.disabled = !checkbox.checked; });
+      const actions = element('div'); actions.className = 'review-actions';
+      actions.append(approve, button('Không gửi', () => review.dismiss()));
+      container.append(list, consent, actions);
       return;
     }
-    if (status === 'unavailable') container.append(element('p', 'Dịch vụ đánh giá hiện không khả dụng.'));
+    if (status === 'unavailable') {
+      const errors = {
+        context_unavailable: 'Chưa lấy được ngữ cảnh hội thoại. Bật lại theo dõi rồi thử lại.',
+        not_configured: 'Bản tiện ích chưa có địa chỉ dịch vụ. Hãy cập nhật bản mới.',
+        rate_limited: 'Bạn đã đạt giới hạn lượt kiểm tra. Hãy đợi một phút rồi thử lại.',
+        request_timeout: 'Phản hồi mất quá lâu. Bạn có thể duyệt và gửi lại.',
+        network_error: 'Không truy cập được dịch vụ. Kiểm tra mạng và quyền truy cập của tiện ích.',
+        origin_not_allowed: 'Nguồn truy cập chưa được dịch vụ chấp nhận. Hãy cập nhật tiện ích.',
+        consent_required: 'Cần đồng ý gửi nội dung đến DeepSeek trước khi đánh giá.',
+        invalid_request: 'Nội dung gửi chưa hợp lệ. Hãy xóa và chọn lại hội thoại.',
+        invalid_assessment: 'Phản hồi chưa đủ hợp lệ để hiển thị kết luận. Bạn có thể thử lại.',
+        provider_auth_error: 'Dịch vụ cần kiểm tra lại kết nối DeepSeek. Vui lòng thử lại sau.',
+        provider_balance: 'Dịch vụ DeepSeek đã hết hạn mức. Vui lòng thử lại sau.',
+        extension_unavailable: 'Tiện ích mất kết nối nền. Tải lại trang Zalo và mở lại ScaMo.'
+      };
+      container.append(element('p', errors[code] || 'Dịch vụ đánh giá tạm thời chưa khả dụng. Bạn có thể thử lại.'),
+        button('Thử lại', () => review.preview()));
+    }
     if (status === 'result') {
       const messages = {
         possible_risk: 'Có dấu hiệu thao túng liên quan đến MoMo',
@@ -37,6 +67,12 @@ export function mountReview(container, review) {
         insufficient_evidence: 'Chưa đủ thông tin để đánh giá'
       };
       container.append(element('h2', messages[result.verdict]));
+      if (result.verdict === 'insufficient_evidence') {
+        container.append(element('p', 'Nội dung đã gửi chưa đủ để kết luận có thao túng gắn với giao dịch MoMo.'));
+        if (result.action === 'none' || !result.actionEvidenceIds.length) container.append(element('p', 'Phản hồi chưa xác định được yêu cầu giao dịch MoMo trong nội dung đã gửi.'));
+        if (result.tactic === 'none' || !result.tacticEvidenceIds.length) container.append(element('p', 'Phản hồi chưa xác định được bằng chứng gây áp lực hoặc lừa dối trong nội dung đã gửi.'));
+        container.append(element('p', 'Đây không phải xác nhận an toàn. Hãy hiện trọn ảnh/QR và các tin nhắn liên quan, rồi đánh giá lại trước khi chuyển tiền.'));
+      }
       if (result.verdict === 'possible_risk') {
         container.append(element('p', 'Tạm dừng giao dịch và xác minh qua kênh chính thức của MoMo.'));
         for (const [label, ids] of [['Yêu cầu giao dịch', result.actionEvidenceIds], ['Dấu hiệu gây áp lực', result.tacticEvidenceIds]]) {
@@ -47,6 +83,6 @@ export function mountReview(container, review) {
         }
       }
     }
-    container.append(button('Đóng', () => review.dismiss()));
+    container.append(button('Đã hiểu', () => review.dismiss()));
   });
 }

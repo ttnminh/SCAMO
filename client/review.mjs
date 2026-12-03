@@ -16,7 +16,7 @@ function hasAction(text) {
     && !/\b(dung|khong nen|khong can)\s+(chuyen|nap|tra|thanh toan|vay|dong|gui)\b/.test(plain);
 }
 
-function validResult(result, request) {
+export function validResult(result, request) {
   const verdicts = ['possible_risk', 'no_relevant_risk_found', 'insufficient_evidence'];
   const actions = ['wallet_topup', 'payment', 'transfer', 'pay_later_payment', 'quick_loan', 'none'];
   const tactics = ['authority', 'urgency', 'secrecy', 'reward', 'social_proof', 'relationship_pressure', 'escalation', 'other', 'none'];
@@ -41,9 +41,10 @@ export class Review {
   pair;
   availableAt = 0;
 
-  constructor(model, assess) {
+  constructor(model, assess, preparePreview) {
     this.model = model;
     this.assess = assess;
+    this.preparePreview = preparePreview;
   }
 
   subscribe(listener) {
@@ -59,6 +60,7 @@ export class Review {
 
   invalidate() {
     clearTimeout(this.timer);
+    this.preparation = undefined;
     this.pending = undefined;
     this.controller?.abort();
     this.controller = undefined;
@@ -141,21 +143,42 @@ export class Review {
   }
 
   schedule() {
-    if (!this.pending || ['preview', 'loading'].includes(this.state.status)) return;
+    if (!this.pending || ['preparing', 'preview', 'loading'].includes(this.state.status)) return;
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.preview(), Math.max(this.pending, this.availableAt) - Date.now());
   }
 
   preview() {
-    if (['preview', 'loading'].includes(this.state.status)) return;
+    if (['preparing', 'preview', 'loading'].includes(this.state.status)) return;
+    if (this.preparePreview) {
+      const preparation = Symbol();
+      this.preparation = preparation;
+      clearTimeout(this.timer);
+      this.publish({ status: 'preparing' });
+      let timer;
+      const deadline = new Promise((_, reject) => { timer = setTimeout(() => reject(assessmentError('context_unavailable')), 30000); });
+      return Promise.race([Promise.resolve().then(() => this.preparePreview()), deadline]).then(note => {
+        if (this.preparation !== preparation) return;
+        this.preparation = undefined;
+        this.showPreview(note);
+      }, () => {
+        if (this.preparation !== preparation) return;
+        this.preparation = undefined;
+        this.publish({ status: 'unavailable', code: 'context_unavailable' });
+      }).finally(() => clearTimeout(timer));
+    }
+    this.showPreview();
+  }
+
+  showPreview(note) {
     const turns = this.turns.filter(turn => Date.now() - turn.at < windowMs).map((turn, index) => ({
       id: 't' + (index + 1), role: turn.role, text: redact(turn.text)
     }));
-    if (!turns.length) return;
+    if (!turns.length) { this.publish({ status: 'idle' }); return; }
     this.pending = undefined;
     clearTimeout(this.timer);
     const request = { schemaVersion: '1.0', requestId: crypto.randomUUID(), turns };
-    this.publish({ status: 'preview', request, body: JSON.stringify(request) });
+    this.publish({ status: 'preview', request, body: JSON.stringify(request), note });
   }
 
   dismiss() {
@@ -175,13 +198,13 @@ export class Review {
     this.controller = controller;
     this.startCooldown();
     this.publish({ status: 'loading' });
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => controller.abort(), 30000);
     try {
       const result = await this.assess(body, controller.signal);
-      if (!validResult(result, request)) throw new Error('Invalid assessment');
+      if (!validResult(result, request)) throw assessmentError('invalid_assessment');
       if (this.controller === controller) this.publish({ status: 'result', request, result });
-    } catch {
-      if (this.controller === controller) this.publish({ status: 'unavailable' });
+    } catch (error) {
+      if (this.controller === controller) this.publish({ status: 'unavailable', code: controller.signal.aborted ? 'request_timeout' : error.code || 'assessment_unavailable' });
     } finally {
       clearTimeout(timeout);
       if (this.controller === controller) {
@@ -192,11 +215,23 @@ export class Review {
   }
 }
 
+export function assessmentError(code) {
+  const error = new Error('Assessment unavailable'); error.code = code; return error;
+}
+
 export async function assessAt(endpoint, body, signal) {
-  const response = await fetch(endpoint, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body, signal, credentials: 'omit', redirect: 'error', cache: 'no-store'
-  });
-  if (!response.ok) throw new Error('Assessment unavailable');
-  return response.json();
+  if (!endpoint) throw assessmentError('not_configured');
+  let response;
+  try {
+    response = await fetch(endpoint, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-scamo-consent': 'deepseek' },
+      body, signal, credentials: 'omit', redirect: 'error', cache: 'no-store'
+    });
+  } catch { throw assessmentError(signal?.aborted ? 'request_timeout' : 'network_error'); }
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    const known = ['not_configured','rate_limited','origin_not_allowed','consent_required','invalid_request','invalid_assessment','provider_unavailable','provider_auth_error','provider_balance','request_timeout','assessment_unavailable'];
+    throw assessmentError(known.includes(data.error) ? data.error : 'http_' + response.status);
+  }
+  try { return await response.json(); } catch { throw assessmentError('invalid_assessment'); }
 }

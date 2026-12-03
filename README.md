@@ -2,7 +2,7 @@
 
 A two-stage AI pipeline for identifying coercive or deceptive chat requests involving MoMo financial services. A local Vietnamese classifier screens incoming text; contextual review returns a verdict with supporting message IDs after preview approval.
 
-This checkout implements the model, data, contracts and evaluation workstream. The planned web application and Zalo extension have separate implementation and release tasks.
+This checkout includes the screening pipeline, landing page, web editor, Chrome extension and a Cloudflare assessment endpoint backed by DeepSeek. See [deployment and consent](docs/deepseek-deployment.md) for the live URL, secret handling and release checks.
 
 ## Documentation
 
@@ -23,7 +23,7 @@ These checks use saved artifacts and mocked provider boundaries; they do not inv
 
 ## Technology and reused assets
 
-The implementation uses Python, NumPy, SciPy, scikit-learn, JSON Schema, browser JavaScript and AWS Bedrock Claude Opus 4.6. Notebook tooling and Playwright support reproducibility and browser verification. Next.js on EC2 is the selected hosted architecture; it is not implemented in this checkout.
+The implementation uses Python, NumPy, SciPy, scikit-learn, JSON Schema, browser JavaScript and AWS Bedrock Claude Opus 4.6. Notebook tooling and Playwright support reproducibility and browser verification. The current deployment serves a Next.js static export and a Cloudflare Worker through Wrangler CLI. Frozen Bedrock evaluation remains separate from the live DeepSeek service.
 
 The auxiliary Vietnamese SMS subset is attributed to `trannguyenthaituan/vietnamese_sms_dataset` under CC BY 4.0 and is sanitized as documented in its provenance file. SCAMBENCH informs the labeling approach; its dataset is not included in training. OpenAI Codex assisted implementation, fictional data and labeling. Claude Opus 4.6 produced the recorded live assessments. See [assets and attribution](docs/assets.md) for sources and modifications.
 

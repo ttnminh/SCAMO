@@ -30,7 +30,7 @@ export function paymentQr(payload) {
 export function visualText(ocr, payload) {
   const signal = paymentQr(payload);
   const description = signal === 'momo_transfer' ? 'QR có đường dẫn thanh toán MoMo; chưa xác minh người nhận.'
-    : signal === 'bank_transfer' ? 'QR thanh toán VND/ngân hàng; không xác nhận là tài khoản MoMo.'
+    : signal === 'bank_transfer' ? 'QR thanh toán VND/ngân hàng; chưa xác minh người nhận hoặc ứng dụng thanh toán.'
       : payload ? 'Có mã QR chưa xác định loại; không mở liên kết.' : 'Chưa giải mã được QR.';
   return { text: `[Ảnh · trích xuất cục bộ, có thể sai]\n${description}\n${String(ocr || '').trim()}`.slice(0, 4000), visualAction: signal };
 }

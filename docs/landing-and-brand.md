@@ -61,4 +61,4 @@ Every figure on the page has a source link. The page uses the Bộ Công an 2025
 
 The contest needs a public product URL. The landing page explains the problem and the product before a visitor opens the editor or installs the extension. It presents ScaMo as an independent prototype that warns at the chat stage, before MoMo's transaction-time protection, and it states that ScaMo is not an official MoMo product.
 
-Two gaps remain. The GitHub repository is private, so the GitHub links return 404 for visitors until the owner makes it public. The hosted `/assess` service does not exist yet, so the editor and the downloaded extension show an unavailable assessment instead of a verdict.
+Two gaps remain. The GitHub repository is private, so the GitHub links return 404 for visitors until the owner makes it public. The live `/assess` service now runs on Cloudflare Workers with DeepSeek after explicit preview consent. See deepseek-deployment.md for the current URL and release checks.
