@@ -1,7 +1,7 @@
 // Navigation and footer shared by the landing page and the editor page.
 import s from './landing.module.css';
 
-export const GITHUB_URL = 'https://github.com/ttnminh/momo-pls-hire-us';
+export const GITHUB_URL = 'https://github.com/ttnminh/SCAMO';
 
 // `home` is '' on the landing page and '/' elsewhere, so section links work on both pages.
 export function SiteNav({ home = '' }) {
