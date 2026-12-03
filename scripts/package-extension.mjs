@@ -29,7 +29,7 @@ await cp('app/style.css', out + '/style.css');
 await writeFile(out + '/manifest.json', JSON.stringify(manifest, null, 2) + '\n');
 const packagedFiles = ['manifest.json', 'popup.html', 'popup.mjs', 'popup.css', 'sample.html', 'sample.js', 'style.css', 'worker.mjs', 'zalo.js', 'vision.html', 'vision.js', 'ocr', 'brand', 'icons'];
 await cp('extension/icons', out + '/icons', { recursive: true });
-await cp('extension/popup.css', out + '/popup.css');
+await writeFile(out + '/popup.css', await readFile('public/brand/scrollbar.css', 'utf8') + '\n' + await readFile('extension/popup.css', 'utf8'));
 await cp('public/brand', out + '/brand', { recursive: true });
 execFileSync('zip', ['-q', '-r', '-FS', '../scamo-extension-' + manifest.version + '.zip', ...packagedFiles], { cwd: out });
 await mkdir('public/downloads', { recursive: true });

@@ -1,4 +1,5 @@
 import companionStyle from './popup.css';
+import scrollbarStyle from '../public/brand/scrollbar.css';
 import model from '../artifacts/screening-model.json';
 import { Review } from '../client/review.mjs';
 import { button, element, mountReview } from '../client/panel.mjs';
@@ -22,7 +23,7 @@ function mount() {
   const restorePanel = message => { if (message.type === 'scamo-image-captured') host.style.visibility = ''; };
   chrome.runtime.onMessage.addListener(restorePanel);
   const shadow = host.attachShadow({ mode: 'closed' });
-  const style = element('style', companionStyle);
+  const style = element('style', scrollbarStyle + '\n' + companionStyle);
   const panel = element('aside');
   const status = element('p', 'Chỉ theo dõi hội thoại bạn chọn.');
   status.className = 'monitor-status'; status.setAttribute('aria-live', 'polite');

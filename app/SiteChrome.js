@@ -28,8 +28,7 @@ export function SiteFooter() {
       <span>Sca<em>Mo</em></span>
     </div>
     <p>
-      ScaMo là dự án độc lập hỗ trợ người dùng MoMo, không phải sản phẩm chính thức của MoMo.
-      Hội thoại mẫu trên trang là ví dụ hư cấu. Số liệu lấy từ các nguồn được dẫn kèm.
+      @Team: MomoPleaseHireUs
     </p>
     <a href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub ↗</a>
   </footer>;

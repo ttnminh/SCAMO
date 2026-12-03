@@ -21,8 +21,8 @@
   line-height: 1.55;
 }
 .page :global(*) { box-sizing: border-box; }
-.page h1, .page h2, .page h3 { line-height: 1.08; letter-spacing: -0.03em; margin: 0; }
-.page h2 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 900; max-width: 18ch; }
+.page h1, .page h2, .page h3 { line-height: 1.08; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.page h2 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 900; max-width: 26ch; }
 .page h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; }
 .page p { margin: 0 0 0.75rem; }
 .page mark { background: var(--yellow); color: inherit; padding: 0 0.15em; box-shadow: 4px 4px 0 var(--ink); border: var(--border); display: inline-block; line-height: 1.05; }
@@ -142,3 +142,10 @@
 }
 .above { display: block; font-size: 0.42em; letter-spacing: 0; margin-bottom: 0.2rem; }
 .status { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.92rem; font-weight: 600; }
+
+/* Keep short Vietnamese phrases intact without forcing a desktop line width. */
+.phrase { white-space: nowrap; }
+.page .contextHeading { max-width: none; }
+.titleLine { display: block; margin-bottom: 0.2em; }
+.contextHeading mark { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.download h2 { max-width: none; }
