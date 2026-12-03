@@ -70,65 +70,90 @@ function formatNumber(value, decimals = 0) {
   return value.toLocaleString('vi-VN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
+function countUp(node) {
+  const target = Number(node.dataset.count);
+  const decimals = Number(node.dataset.decimals || 0);
+  const counter = { value: 0 };
+  gsap.to(counter, {
+    value: target, duration: 1.6, ease: 'power2.out',
+    onUpdate: () => { node.textContent = formatNumber(counter.value, decimals); },
+    onComplete: () => { node.textContent = formatNumber(target, decimals); }
+  });
+}
+
 export default function Landing({ download, version }) {
   const root = useRef(null);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // CSS hides [data-anim] elements before hydration (see landing.module.css).
+      // Every tween here uses autoAlpha, so GSAP makes each element visible when it animates.
       // Split words, not characters: Vietnamese diacritics can detach from base letters.
       const title = SplitText.create('[data-anim="title"]', { type: 'words', mask: 'words' });
+      gsap.set('[data-anim="title"]', { autoAlpha: 1 });
       const intro = gsap.timeline({ defaults: { ease: 'power4.out' } });
       intro
-        .from('[data-anim="nav"]', { y: -80, duration: 0.7 })
+        .from('[data-anim="nav"]', { y: -80, autoAlpha: 0, duration: 0.7 })
         .from(title.words, { yPercent: 110, stagger: 0.06, duration: 0.8 }, '-=0.3')
-        .from('[data-anim="lead"]', { y: 24, opacity: 0, duration: 0.6 }, '-=0.4')
-        .from('[data-anim="cta"] > *', { y: 30, opacity: 0, scale: 0.9, stagger: 0.08, duration: 0.5, ease: 'back.out(2)' }, '-=0.3')
-        .from('[data-anim="phone"]', { x: 120, rotate: 8, opacity: 0, duration: 0.9 }, 0.3)
-        .from('[data-anim="bubble"]', { y: 20, scale: 0.8, opacity: 0, stagger: 0.45, duration: 0.45, ease: 'back.out(1.8)' }, '-=0.2')
+        .from('[data-anim="lead"]', { y: 24, autoAlpha: 0, duration: 0.6 }, '-=0.4')
+        .from('[data-anim="cta"] > *', { y: 30, autoAlpha: 0, scale: 0.9, stagger: 0.08, duration: 0.5, ease: 'back.out(2)', clearProps: 'transform' }, '-=0.3')
+        .from('[data-anim="phone"]', { x: 120, rotate: 8, autoAlpha: 0, duration: 0.9 }, 0.3)
+        .from('[data-anim="bubble"]', { y: 20, scale: 0.8, autoAlpha: 0, stagger: 0.45, duration: 0.45, ease: 'back.out(1.8)' }, '-=0.2')
         .to('[data-flag="true"]', { backgroundColor: '#FFE45C', duration: 0.3, stagger: 0.15 })
-        .from('[data-anim="alert"]', { scale: 0, rotate: -25, duration: 0.6, ease: 'elastic.out(1, 0.5)' })
+        .from('[data-anim="alert"]', { scale: 0, rotate: -25, autoAlpha: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' })
         .to('[data-anim="alert"]', { x: 6, yoyo: true, repeat: 5, duration: 0.05, ease: 'none' });
 
       gsap.to('[data-anim="sticker"]', { rotate: 360, duration: 14, repeat: -1, ease: 'none' });
       gsap.to('[data-anim="ticker"]', { xPercent: -50, duration: 22, repeat: -1, ease: 'none' });
 
-      gsap.utils.toArray('[data-count]').forEach(node => {
-        const target = Number(node.dataset.count);
-        const decimals = Number(node.dataset.decimals || 0);
-        const counter = { value: 0 };
-        gsap.to(counter, {
-          value: target, duration: 1.6, ease: 'power2.out',
-          scrollTrigger: { trigger: node, start: 'top 85%', once: true },
-          onUpdate: () => { node.textContent = formatNumber(counter.value, decimals); },
-          onComplete: () => { node.textContent = formatNumber(target, decimals); }
-        });
+      // Set the hidden state before the first paint. If the batch set it on enter,
+      // visible cards would jump back to hidden and replay, which is the scroll stutter.
+      const counters = gsap.utils.toArray('[data-count]');
+      // Keep the final width while counting, so the unit and the card height do not jump.
+      counters.forEach(node => {
+        node.style.minWidth = node.getBoundingClientRect().width + 'px';
+        node.textContent = formatNumber(0, Number(node.dataset.decimals || 0));
       });
-
+      // will-change gives each element its own layer while it animates, so the page layer is not repainted
+      // every frame. clearProps removes it when the tween ends.
+      const layer = 'transform, opacity';
+      gsap.set('[data-anim="card"]', { autoAlpha: 0, y: 60, willChange: layer });
       ScrollTrigger.batch('[data-anim="card"]', {
         start: 'top 88%', once: true,
-        onEnter: batch => gsap.from(batch, { y: 70, rotate: () => gsap.utils.random(-4, 4), opacity: 0, stagger: 0.1, duration: 0.7, ease: 'back.out(1.4)' })
+        onEnter: batch => {
+          gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.6, ease: 'back.out(1.4)', clearProps: 'transform,willChange' });
+          batch.flatMap(card => [...card.querySelectorAll('[data-count]')]).forEach(countUp);
+        }
       });
 
       gsap.utils.toArray('[data-anim="heading"]').forEach(node => {
-        gsap.from(node, { x: -60, opacity: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: node, start: 'top 85%', once: true } });
+        gsap.set(node, { willChange: layer });
+        gsap.from(node, { x: -60, autoAlpha: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform,willChange', scrollTrigger: { trigger: node, start: 'top 85%', once: true } });
       });
 
+      gsap.set('[data-anim="rank"], [data-anim="node"], [data-anim="download"]', { willChange: layer });
       gsap.from('[data-anim="rank"]', {
-        x: -40, opacity: 0, stagger: 0.12, duration: 0.5, ease: 'power3.out',
+        x: -40, autoAlpha: 0, stagger: 0.12, duration: 0.5, ease: 'power3.out', clearProps: 'transform,willChange',
         scrollTrigger: { trigger: '[data-anim="ranks"]', start: 'top 80%', once: true }
       });
 
       gsap.timeline({ scrollTrigger: { trigger: '[data-anim="flow"]', start: 'top 75%', end: 'bottom 60%', scrub: 0.6 } })
-        .from('[data-anim="node"]', { y: 40, opacity: 0, stagger: 0.3 })
-        .from('[data-anim="arrow"]', { scaleX: 0, transformOrigin: 'left center', stagger: 0.3 }, 0.15);
+        .from('[data-anim="node"]', { y: 40, autoAlpha: 0, stagger: 0.3 })
+        .from('[data-anim="arrow"]', { scaleX: 0, autoAlpha: 0, transformOrigin: 'left center', stagger: 0.3 }, 0.15);
 
       gsap.from('[data-anim="download"]', {
-        y: 80, rotate: -2, duration: 0.8, ease: 'back.out(1.6)',
+        y: 80, rotate: -2, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.6)', clearProps: 'transform,willChange',
         scrollTrigger: { trigger: '[data-anim="download"]', start: 'top 85%', once: true }
       });
 
-      return () => title.revert();
+      return () => {
+        title.revert();
+        counters.forEach(node => {
+          node.style.minWidth = '';
+          node.textContent = formatNumber(Number(node.dataset.count), Number(node.dataset.decimals || 0));
+        });
+      };
     });
   }, { scope: root });
 
@@ -179,8 +204,8 @@ export default function Landing({ download, version }) {
         {STATS.map(stat => (
           <article key={stat.text} className={`${s.card} ${s[stat.tone]}`} data-anim="card">
             <p className={s.statValue}>
-              {stat.above && <span className={s.above}>{stat.above}</span>}{stat.prefix}<span data-count={stat.value} data-decimals={stat.decimals}>{formatNumber(stat.value, stat.decimals)}</span>
-              <small>{stat.unit}</small>
+              {stat.above && <span className={s.above}>{stat.above}</span>}{stat.prefix}<span className={s.count} data-count={stat.value} data-decimals={stat.decimals}>{formatNumber(stat.value, stat.decimals)}</span>
+              {' '}<small>{stat.unit}</small>
             </p>
             <p>{stat.text}</p>
             <Source id={stat.source} />

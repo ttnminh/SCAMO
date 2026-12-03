@@ -30,12 +30,13 @@ export default function Page() {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const title = SplitText.create('[data-anim="title"]', { type: 'words', mask: 'words' });
+      gsap.set('[data-anim="title"]', { autoAlpha: 1 });
       gsap.timeline({ defaults: { ease: 'power4.out' } })
-        .from('[data-anim="nav"]', { y: -80, duration: 0.6 })
+        .from('[data-anim="nav"]', { y: -80, autoAlpha: 0, duration: 0.6 })
         .from(title.words, { yPercent: 110, stagger: 0.06, duration: 0.7 }, '-=0.3')
-        .from('[data-anim="lead"]', { y: 20, opacity: 0, duration: 0.5 }, '-=0.4')
-        .from('[data-anim="panel"]', { y: 60, rotate: -1.5, opacity: 0, duration: 0.7, ease: 'back.out(1.5)' }, '-=0.3')
-        .from('[data-anim="step"]', { x: 40, opacity: 0, stagger: 0.1, duration: 0.5, ease: 'back.out(1.6)' }, '-=0.5');
+        .from('[data-anim="lead"]', { y: 20, autoAlpha: 0, duration: 0.5 }, '-=0.4')
+        .from('[data-anim="panel"]', { y: 60, rotate: -1.5, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.5)', clearProps: 'transform' }, '-=0.3')
+        .from('[data-anim="step"]', { x: 40, autoAlpha: 0, stagger: 0.1, duration: 0.5, ease: 'back.out(1.6)', clearProps: 'transform' }, '-=0.5');
 
       // The editor builds its own DOM. Animate new message rows and each new result panel.
       const observer = new MutationObserver(records => {
