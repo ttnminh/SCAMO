@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import model from '../artifacts/screening-model.json' with { type: 'json' };
+import replay from '../data/public-replay.json' with { type: 'json' };
+import { score } from '../training/inference.mjs';
+import { redact, Review, windowMs } from './review.mjs';
+
+function clock(context) {
+  context.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 10000000 });
+}
+
+test('both public fixtures offer review without accessing fixture labels', context => {
+  clock(context);
+  for (const fixture of replay.fixtures) {
+    const review = new Review(model, async () => {});
+    review.replace(fixture.turns.map(({ id, role, text }) => ({ id, role, text })));
+    context.mock.timers.tick(2000);
+    assert.equal(review.state.status, 'preview');
+    assert.ok(review.state.request.turns.every(turn => Object.keys(turn).length === 3));
+    review.clear();
+  }
+});
+
+test('earlier pressure enables a later MoMo action below the model threshold', context => {
+  clock(context);
+  const tuned = {
+    ...model, ngramRange: [1, 1], vocabulary: ['x'], weights: [10], intercept: -5
+  };
+  const review = new Review(tuned);
+  const action = 'Nạp vào MoMo.';
+  assert.ok(score(tuned, action) < model.trigger.weak);
+  review.add({ id: 'pressure', role: 'incoming', text: 'xxxxx' });
+  context.mock.timers.tick(2000);
+  assert.equal(review.state.status, 'idle');
+  review.add({ id: 'action', role: 'incoming', text: action });
+  context.mock.timers.tick(2000);
+  assert.equal(review.state.status, 'preview');
+  review.dismiss();
+  review.add({ id: 'pressure-2', role: 'incoming', text: 'xxxxx' });
+  context.mock.timers.tick(59000);
+  assert.equal(review.state.status, 'idle');
+  context.mock.timers.tick(1000);
+  assert.equal(review.state.status, 'preview');
+  review.clear();
+});
+
+test('approval sends the fixed redacted payload and rejects stale results after edits and clears', async context => {
+  clock(context);
+  for (const change of ['replace', 'clear']) {
+    let complete;
+    let body;
+    const review = new Review(model, payload => {
+      body = payload;
+      return new Promise(resolve => { complete = resolve; });
+    });
+    review.add({ id: 'abc', role: 'incoming', text: 'Gọi 0912345678, xem example.org hoặc mail a@b.com.' });
+    review.preview();
+    const { body: preview, request } = review.state;
+    assert.equal(request.turns[0].text, 'Gọi [NUMBER], xem [URL] hoặc mail [EMAIL].');
+    review.add({ id: 'later', role: 'outgoing', text: 'Later' });
+    const approval = review.approve();
+    assert.equal(body, preview);
+    review[change]([]);
+    complete({
+      schemaVersion: '1.0', requestId: request.requestId, verdict: 'possible_risk',
+      action: 'payment', tactic: 'urgency', actionEvidenceIds: ['t1'], tacticEvidenceIds: ['t1']
+    });
+    await approval;
+    assert.equal(review.state.status, 'idle');
+  }
+});
+
+test('retention excludes expired turns and caps context', context => {
+  clock(context);
+  const review = new Review(model);
+  review.add({ id: 'expired', role: 'outgoing', text: 'expired', at: Date.now() - windowMs });
+  for (let i = 0; i < 25; i++) review.add({ id: String(i), role: 'outgoing', text: 'test' });
+  review.preview();
+  assert.equal(review.state.request.turns.length, 20);
+  assert.equal(review.turns[0].id, '5');
+  context.mock.timers.tick(windowMs);
+  assert.equal(review.state.status, 'idle');
+  assert.deepEqual(review.turns, []);
+  assert.equal(redact('https://example.org 123456'), '[URL] [NUMBER]');
+});
+
+test('risk evidence must reference the approved request', async context => {
+  clock(context);
+  const assess = async body => ({
+    schemaVersion: '1.0', requestId: JSON.parse(body).requestId, verdict: 'possible_risk',
+    action: 'transfer', tactic: 'urgency', actionEvidenceIds: ['unknown'], tacticEvidenceIds: ['t1']
+  });
+  const review = new Review(model, assess);
+  review.add({ id: 'visible', role: 'incoming', text: 'test' });
+  review.preview();
+  await review.approve();
+  assert.equal(review.state.status, 'unavailable');
+  review.clear();
+});

@@ -1,0 +1,22 @@
+{
+  "name": "scamo",
+  "version": "1.0.0",
+  "description": "A two-stage AI pipeline for identifying coercive or deceptive chat requests involving MoMo financial services. A local Vietnamese classifier screens incoming text; contextual review returns a verdict with supporting message IDs after preview approval.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "extension": "node scripts/package-extension.mjs",
+    "test": "node --test client/*.test.mjs extension/*.test.mjs"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

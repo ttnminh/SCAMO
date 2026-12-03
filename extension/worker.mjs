@@ -1,0 +1,67 @@
+import { assessAt } from '../client/review.mjs';
+
+const endpoint = __SCAMO_ENDPOINT__;
+const ttl = 30 * 60 * 1000;
+const requests = new Map();
+const storage = chrome.storage.session;
+
+function fresh(context) {
+  return context?.turns?.filter(turn => Date.now() - turn.at < ttl) ?? [];
+}
+
+async function handle(message, sender) {
+  const fromZalo = sender.origin === 'https://chat.zalo.me' && sender.frameId === 0;
+  const fromSample = sender.url === chrome.runtime.getURL('sample.html');
+  if (!fromZalo && !fromSample) return undefined;
+  const key = 'context:' + sender.tab.id;
+  const requestKey = key + ':' + message.token;
+  if (message.type === 'cancel') {
+    requests.get(requestKey)?.abort();
+    return undefined;
+  }
+  if (message.type === 'assess' && endpoint && typeof message.body === 'string' && message.body.length <= 500000) {
+    if (requests.has(requestKey)) return undefined;
+    const controller = new AbortController();
+    requests.set(requestKey, controller);
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      return { result: await assessAt(endpoint, message.body, controller.signal) };
+    } finally {
+      clearTimeout(timer);
+      requests.delete(requestKey);
+    }
+  }
+  if (!fromZalo) return undefined;
+  if (message.type === 'load') {
+    const context = (await storage.get(key))[key];
+    if (context?.thread === message.thread) return { ...context, turns: fresh(context) };
+  }
+  if (message.type === 'save') {
+    const context = message.context;
+    await storage.set({ [key]: { ...context, turns: fresh(context).slice(-20) } });
+  }
+  if (message.type === 'clear') await storage.remove(key);
+  return undefined;
+}
+
+chrome.runtime.onMessage.addListener((message, sender, reply) => {
+  handle(message, sender).then(reply, () => reply(undefined));
+  return true;
+});
+chrome.tabs.onRemoved.addListener(tabId => storage.remove('context:' + tabId));
+async function scheduleExpiry() {
+  if (!await chrome.alarms.get('expire-context')) {
+    await chrome.alarms.create('expire-context', { periodInMinutes: 0.5 });
+  }
+}
+void scheduleExpiry();
+chrome.alarms.onAlarm.addListener(async alarm => {
+  if (alarm.name !== 'expire-context') return;
+  const contexts = await storage.get(null);
+  for (const [key, context] of Object.entries(contexts)) {
+    if (!key.startsWith('context:')) continue;
+    const turns = fresh(context);
+    if (!turns.length) await storage.remove(key);
+    else if (turns.length !== context.turns.length) await storage.set({ [key]: { ...context, turns } });
+  }
+});

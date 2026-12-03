@@ -1,0 +1,196 @@
+import { score } from '../training/inference.mjs';
+
+export const windowMs = 30 * 60 * 1000;
+export const turnLimit = 20;
+
+export function redact(text) {
+  return text.replace(/[\p{L}\p{N}_.+-]+@[\w.-]+\.[a-z]{2,}/giu, '[EMAIL]')
+    .replace(/https?:\/\/\S+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?/giu, '[URL]')
+    .replace(/(?<![\p{L}\p{N}_])\+?\d[\d .()-]{3,}\d(?![\p{L}\p{N}_])|\b\d{4,}\b/gu, '[NUMBER]');
+}
+
+function hasAction(text) {
+  const plain = text.toLowerCase().replaceAll('đ', 'd').normalize('NFD').replace(/\p{M}/gu, '');
+  return /\b(momo|vi tra sau|vay nhanh|vts)\b/.test(plain)
+    && /\b(chuyen|nap|tra|thanh toan|vay|giai ngan|dong|gui)\b/.test(plain)
+    && !/\b(dung|khong nen|khong can)\s+(chuyen|nap|tra|thanh toan|vay|dong|gui)\b/.test(plain);
+}
+
+function validResult(result, request) {
+  const verdicts = ['possible_risk', 'no_relevant_risk_found', 'insufficient_evidence'];
+  const actions = ['wallet_topup', 'payment', 'transfer', 'pay_later_payment', 'quick_loan', 'none'];
+  const tactics = ['authority', 'urgency', 'secrecy', 'reward', 'social_proof', 'relationship_pressure', 'escalation', 'other', 'none'];
+  const ids = new Set(request.turns.map(turn => turn.id));
+  const validIds = list => Array.isArray(list) && new Set(list).size === list.length && list.every(id => ids.has(id));
+  return result && Object.keys(result).length === 7 && result.schemaVersion === '1.0'
+    && result.requestId === request.requestId && verdicts.includes(result.verdict)
+    && actions.includes(result.action) && tactics.includes(result.tactic)
+    && validIds(result.actionEvidenceIds) && validIds(result.tacticEvidenceIds)
+    && (result.verdict !== 'possible_risk' || (result.action !== 'none' && result.tactic !== 'none'
+      && result.actionEvidenceIds.length > 0 && result.tacticEvidenceIds.length > 0));
+}
+
+export class Review {
+  turns = [];
+  listeners = new Set();
+  state = { status: 'idle' };
+  timer;
+  expiry;
+  pending;
+  controller;
+  pair;
+  availableAt = 0;
+
+  constructor(model, assess) {
+    this.model = model;
+    this.assess = assess;
+  }
+
+  subscribe(listener) {
+    this.listeners.add(listener);
+    listener(this.state);
+    return () => this.listeners.delete(listener);
+  }
+
+  publish(state) {
+    this.state = state;
+    this.listeners.forEach(listener => listener(state));
+  }
+
+  invalidate() {
+    clearTimeout(this.timer);
+    this.pending = undefined;
+    this.controller?.abort();
+    this.controller = undefined;
+    this.publish({ status: 'idle' });
+  }
+
+  clear() {
+    clearTimeout(this.expiry);
+    this.turns = [];
+    this.pair = undefined;
+    this.invalidate();
+  }
+
+  replace(turns) {
+    const lastPair = this.pair;
+    const pending = this.pending;
+    this.clear();
+    for (const turn of turns) this.add(turn, false);
+    this.updateEvidence();
+    if (this.pair === lastPair) this.pending = pending;
+    this.schedule();
+  }
+
+  restore(context) {
+    this.clear();
+    this.turns = (context?.turns ?? []).filter(turn => Date.now() - turn.at < windowMs);
+    this.pair = context?.pair;
+    this.availableAt = context?.availableAt ?? 0;
+    this.scheduleExpiry();
+  }
+
+  scheduleExpiry() {
+    clearTimeout(this.expiry);
+    if (!this.turns.length) return;
+    this.expiry = setTimeout(() => {
+      this.turns = this.turns.filter(turn => Date.now() - turn.at < windowMs);
+      this.invalidate();
+      this.scheduleExpiry();
+    }, Math.max(1, this.turns[0].at + windowMs - Date.now()));
+  }
+
+  add(turn, evaluate = true) {
+    if (!turn.text.trim() || this.turns.some(item => item.id === turn.id)) return;
+    const at = turn.at ?? Date.now();
+    if (at <= Date.now() - windowMs) return;
+    const { role, text, id } = turn;
+    this.turns = [...this.turns.filter(item => at - item.at < windowMs), {
+      id, role, text: text.slice(0, 4000), at,
+      score: role === 'incoming' ? score(this.model, text.slice(0, 4000)) : 0
+    }].slice(-turnLimit);
+    this.scheduleExpiry();
+    if (evaluate && role === 'incoming') this.updateEvidence();
+  }
+
+  updateEvidence() {
+    const { strong, weak, weakCount } = this.model.trigger;
+    const recent = [];
+    let pressure;
+    let action;
+    for (const item of this.turns.filter(item => item.role === 'incoming')) {
+      recent.push(item);
+      if (recent.length > 5) recent.shift();
+      const supporting = recent.filter(candidate => candidate.score >= weak);
+      if (item.score >= strong) pressure = item;
+      else if (item.score >= weak && supporting.length >= weakCount) pressure = supporting.at(-weakCount);
+      if (hasAction(item.text)) action = item;
+    }
+    if (!pressure || !action) return;
+    const pair = JSON.stringify([pressure.id, action.id]);
+    if (pair === this.pair) return;
+    this.pair = pair;
+    this.pending ??= Date.now() + 2000;
+    this.schedule();
+  }
+
+  schedule() {
+    if (!this.pending || ['preview', 'loading'].includes(this.state.status)) return;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.preview(), Math.max(this.pending, this.availableAt) - Date.now());
+  }
+
+  preview() {
+    if (['preview', 'loading'].includes(this.state.status)) return;
+    const turns = this.turns.filter(turn => Date.now() - turn.at < windowMs).map((turn, index) => ({
+      id: 't' + (index + 1), role: turn.role, text: redact(turn.text)
+    }));
+    if (!turns.length) return;
+    this.pending = undefined;
+    clearTimeout(this.timer);
+    const request = { schemaVersion: '1.0', requestId: crypto.randomUUID(), turns };
+    this.publish({ status: 'preview', request, body: JSON.stringify(request) });
+  }
+
+  dismiss() {
+    if (this.state.status === 'preview') this.startCooldown();
+    this.publish({ status: 'idle' });
+    this.schedule();
+  }
+
+  startCooldown() {
+    this.availableAt = Date.now() + this.model.trigger.cooldownSeconds * 1000;
+  }
+
+  async approve() {
+    if (this.state.status !== 'preview') return;
+    const { request, body } = this.state;
+    const controller = new AbortController();
+    this.controller = controller;
+    this.startCooldown();
+    this.publish({ status: 'loading' });
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const result = await this.assess(body, controller.signal);
+      if (!validResult(result, request)) throw new Error('Invalid assessment');
+      if (this.controller === controller) this.publish({ status: 'result', request, result });
+    } catch {
+      if (this.controller === controller) this.publish({ status: 'unavailable' });
+    } finally {
+      clearTimeout(timeout);
+      if (this.controller === controller) {
+        this.controller = undefined;
+        this.schedule();
+      }
+    }
+  }
+}
+
+export async function assessAt(endpoint, body, signal) {
+  const response = await fetch(endpoint, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body, signal, credentials: 'omit', redirect: 'error', cache: 'no-store'
+  });
+  if (!response.ok) throw new Error('Assessment unavailable');
+  return response.json();
+}

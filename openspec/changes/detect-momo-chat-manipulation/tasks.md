@@ -33,7 +33,7 @@ All dates are in Vietnam time in 2026. Start the three owner workstreams in para
 
 ## 6. Independent online product release gate
 
-- [ ] 6.1 Person 1 builds the web conversation editor with incoming/outgoing turns, shared screening, fixed redacted approval preview, evidence display, dismiss and clear controls; verify edits and clears suppress stale results.
+- [x] 6.1 Person 1 builds the web conversation editor with incoming/outgoing turns, shared screening, fixed redacted approval preview, evidence display, dismiss and clear controls; verify edits and clears suppress stale results.
 - [ ] 6.2 Person 3 deploys the single full-stack application on EC2 and connects Bedrock Claude Opus 4.6 with verified model/profile ID, HTTPS, server credentials and public rate limits; verify no transcript persistence and honest timeout/quota states.
 - [ ] 6.3 All three verify online arbitrary-input risky and benign assessments and explicit below-threshold review against live Bedrock from a separate machine; optional examples must run the same pipeline. Record release URL, revision and smoke-test evidence before submission.
 - [ ] 6.4 All three audit the four deliverables against the user-supplied brief: A4 guide <=1 page, source ZIP plus required README declarations, immutable pitch PDF <=10 pages naming target users and Anti-Fraud value, real-running MP4 <=3 minutes. Keep precise submission cutoff separate from the December 3 team target.
@@ -43,3 +43,5 @@ All dates are in Vietnam time in 2026. Start the three owner workstreams in para
 - [ ] 7.1 Person 1 integrates action-aware v2 with bounded per-thread pressure/action evidence, exact preview approval and cooldown; verify later low-score action and stale-result suppression in both browser surfaces.
 
 Task 3.3 evidence: reports/v2-evaluation.json, reports/heldout-bedrock-paced.json and reports/replay-v2-smoke.json. Both public replay fixtures qualify automatically under v2, are excluded from train/development and both held-out sets, and return one grounded risk warning and one completed benign review through live Opus 4.6. Approval is simulated in this model-level smoke test; hosted UI and release installation remain tasks 5–7.
+
+The local Next.js editor passed Chromium checks for manual and automatic review, the exact redacted request, evidence display, dismissal, unavailable service, and invalidation of delayed responses after editing or clearing. The MV3 extension loaded in isolated Chromium. A synthetic Zalo DOM verified incoming and outgoing capture, re-render and reload deduplication, thread-switch pause and clear. See `docs/development.md` for packaging. Live two-account Zalo capture, installation on the recording machine for recording, hosted `/assess`, public ZIP publication, and the A4 guide with its verified HTTPS URL still require release evidence.
