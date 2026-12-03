@@ -77,3 +77,11 @@
   .editor :global(.turn) { width: 100%; grid-template-columns: 1fr auto; }
   .editor :global(.turn textarea) { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* The shared verdict renderer keeps the same status colors as the companion. */
+.editor :global(.risk-status) { border:2px solid #111; border-radius:12px; padding:1rem; margin-bottom:1rem; color:#111; box-shadow:3px 3px #111; }
+.editor :global(.risk-status > p:first-child) { font-size:0.8rem; font-weight:800; margin-bottom:0.35rem; }
+.editor :global(.risk-status p:last-child) { margin-bottom:0; }
+.editor :global(.risk-no_relevant_risk_found) { background:#b8f2d0; }
+.editor :global(.risk-possible_risk) { background:#ffd0d0; }
+.editor :global(.risk-insufficient_evidence) { background:#ffe45c; }

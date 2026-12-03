@@ -40,6 +40,7 @@ export class Review {
   controller;
   pair;
   availableAt = 0;
+  automaticReview = false;
 
   constructor(model, assess, preparePreview) {
     this.model = model;
@@ -68,11 +69,18 @@ export class Review {
   }
 
   clear() {
+    this.automaticReview = false;
     clearTimeout(this.expiry);
     this.turns = [];
     this.pair = undefined;
     this.availableAt = 0;
     this.invalidate();
+  }
+
+  setAutomaticReview(allowed) {
+    const revoked = this.automaticReview && !allowed;
+    this.automaticReview = allowed === true;
+    if (revoked) this.invalidate();
   }
 
   replace(turns) {
@@ -145,10 +153,10 @@ export class Review {
   schedule() {
     if (!this.pending || ['preparing', 'preview', 'loading'].includes(this.state.status)) return;
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.preview(), Math.max(this.pending, this.availableAt) - Date.now());
+    this.timer = setTimeout(() => this.preview({ automatic: true }), Math.max(this.pending, this.availableAt) - Date.now());
   }
 
-  preview() {
+  preview({ automatic = false } = {}) {
     if (['preparing', 'preview', 'loading'].includes(this.state.status)) return;
     if (this.preparePreview) {
       const preparation = Symbol();
@@ -160,17 +168,17 @@ export class Review {
       return Promise.race([Promise.resolve().then(() => this.preparePreview()), deadline]).then(note => {
         if (this.preparation !== preparation) return;
         this.preparation = undefined;
-        this.showPreview(note);
+        return this.showPreview(note, automatic);
       }, () => {
         if (this.preparation !== preparation) return;
         this.preparation = undefined;
         this.publish({ status: 'unavailable', code: 'context_unavailable' });
       }).finally(() => clearTimeout(timer));
     }
-    this.showPreview();
+    return this.showPreview(undefined, automatic);
   }
 
-  showPreview(note) {
+  showPreview(note, automatic = false) {
     const turns = this.turns.filter(turn => Date.now() - turn.at < windowMs).map((turn, index) => ({
       id: 't' + (index + 1), role: turn.role, text: redact(turn.text)
     }));
@@ -178,7 +186,9 @@ export class Review {
     this.pending = undefined;
     clearTimeout(this.timer);
     const request = { schemaVersion: '1.0', requestId: crypto.randomUUID(), turns };
-    this.publish({ status: 'preview', request, body: JSON.stringify(request), note });
+    const autoSend = automatic && this.automaticReview;
+    this.publish({ status: 'preview', request, body: JSON.stringify(request), note, automatic: autoSend });
+    if (autoSend && this.automaticReview && this.state.status === 'preview') return this.approve();
   }
 
   dismiss() {

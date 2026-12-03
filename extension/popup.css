@@ -34,3 +34,20 @@ li+li { border-top:1px dashed #d8b3c8; }
 .review-actions { position:sticky; bottom:-16px; background:#fff4f9; padding:12px 0 6px; z-index:1; }
 
 .manual-review { width:100%; background:#ffe45c; margin-bottom:8px; }
+
+.session-permission:empty,.permission-mode:empty { display:none; }
+.session-permission { padding:14px; margin:14px 0; background:#ffd6ec; border:2px solid #111; border-radius:10px; }
+.session-permission h2 { margin-top:0; }
+.session-permission p { font-size:13px; }
+.permission-actions { display:grid; gap:10px; }
+.permission-actions button:first-child { background:#a50064; color:white; }
+.permission-mode { font-size:12px; margin:10px 0; }
+.permission-mode p { margin:0 0 6px; }
+.permission-mode button { padding:5px 8px; font-size:12px; box-shadow:2px 2px #111; }
+.risk-status { border:2px solid #111; border-radius:10px; padding:14px; margin:16px 0; color:#111; box-shadow:3px 3px 0 #111; }
+.risk-status h2 { margin:4px 0 8px; text-wrap:balance; }
+.risk-status > p:first-child { font-size:12px; font-weight:750; margin:0; }
+.risk-status p:last-child { margin-bottom:0; }
+.risk-no_relevant_risk_found { background:#b8f2d0; }
+.risk-possible_risk { background:#ffd0d0; }
+.risk-insufficient_evidence { background:#ffe45c; }

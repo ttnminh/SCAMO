@@ -201,3 +201,83 @@ test('stalled image preparation fails visibly without sending', async context =>
   assert.equal(calls, 0);
   review.clear();
 });
+
+
+function benignResponse(body) {
+  return {schemaVersion:'1.0',requestId:JSON.parse(body).requestId,verdict:'no_relevant_risk_found',action:'none',tactic:'none',actionEvidenceIds:[],tacticEvidenceIds:[]};
+}
+
+test('session consent enables triggered redacted review, not sends on grant or duplicate triggers', async context => {
+  clock(context);
+  const sent=[];
+  const review=new Review(model, async body=>{sent.push(JSON.parse(body));return benignResponse(body);});
+  review.setAutomaticReview(true);
+  assert.equal(sent.length,0);
+  review.add({id:'qr',role:'incoming',text:'QR MoMo 0912345678',visualAction:'momo_transfer'});
+  context.mock.timers.tick(2000);
+  await Promise.resolve();
+  assert.equal(sent.length,1);
+  assert.match(sent[0].turns[0].text,/\[NUMBER\]/);
+  assert.equal(review.state.status,'result');
+  review.updateEvidence();
+  context.mock.timers.tick(60000);
+  assert.equal(sent.length,1);
+  review.clear();
+  assert.equal(review.automaticReview,false);
+});
+
+test('without session consent triggered reviews still wait for per-request approval', context=>{
+  clock(context);
+  let calls=0;
+  const review=new Review(model,()=>{calls++;});
+  review.add({id:'qr',role:'incoming',text:'QR MoMo',visualAction:'momo_transfer'});
+  context.mock.timers.tick(2000);
+  assert.equal(review.state.status,'preview');
+  assert.equal(calls,0);
+  review.clear();
+});
+
+test('manual review keeps its preview even when triggered automatic sending is allowed', context=>{
+  clock(context);
+  let calls=0;
+  const review=new Review(model,()=>{calls++;});
+  review.setAutomaticReview(true);
+  review.add({id:'text',role:'incoming',text:'Xin chào.'});
+  review.preview();
+  assert.equal(review.state.status,'preview');
+  assert.equal(calls,0);
+  review.clear();
+});
+
+test('revoking session consent during image preparation prevents an automatic send', async context=>{
+  clock(context);
+  let finish;
+  let calls=0;
+  const review=new Review(model,()=>{calls++;},()=>new Promise(resolve=>{finish=resolve;}));
+  review.setAutomaticReview(true);
+  review.add({id:'qr',role:'incoming',text:'QR MoMo',visualAction:'momo_transfer'});
+  const preparing=review.preview({automatic:true});
+  await Promise.resolve();
+  review.setAutomaticReview(false);
+  finish();
+  await preparing;
+  assert.equal(review.state.status,'idle');
+  assert.equal(calls,0);
+  review.clear();
+});
+
+test('revoking consent aborts an in-flight review and suppresses its late result', async context=>{
+  clock(context);
+  let finish, signal;
+  const review=new Review(model,(body,currentSignal)=>{signal=currentSignal;return new Promise(resolve=>{finish=()=>resolve(benignResponse(body));});});
+  review.setAutomaticReview(true);
+  review.add({id:'qr',role:'incoming',text:'QR MoMo',visualAction:'momo_transfer'});
+  const assessment=review.preview({automatic:true});
+  assert.equal(review.state.status,'loading');
+  review.setAutomaticReview(false);
+  assert.equal(signal.aborted,true);
+  finish();
+  await assessment;
+  assert.equal(review.state.status,'idle');
+  review.clear();
+});

@@ -21,7 +21,7 @@ export function mountReview(container, review) {
       return;
     }
     if (status === 'loading') {
-      container.append(element('p', 'Đang đánh giá nội dung bạn đã duyệt…'));
+      container.append(element('p', 'ScaMo AI đang phân tích hội thoại…'));
       return;
     }
     if (status === 'preview') {
@@ -33,7 +33,7 @@ export function mountReview(container, review) {
       }
       const consent = element('label'); consent.className = 'consent';
       const checkbox = document.createElement('input'); checkbox.type = 'checkbox';
-      consent.append(checkbox, element('span', 'Tôi đồng ý gửi các tin nhắn trên đến DeepSeek (dịch vụ AI bên thứ ba) để đánh giá. Nội dung có thể còn tên riêng.'));
+      consent.append(checkbox, element('span', 'Gửi đoạn hội thoại đến ScaMo AI.'));
       const approve = button('Đồng ý gửi', () => { if (checkbox.checked) review.approve(); });
       approve.disabled = true;
       checkbox.addEventListener('change', () => { approve.disabled = !checkbox.checked; });
@@ -50,11 +50,11 @@ export function mountReview(container, review) {
         request_timeout: 'Phản hồi mất quá lâu. Bạn có thể duyệt và gửi lại.',
         network_error: 'Không truy cập được dịch vụ. Kiểm tra mạng và quyền truy cập của tiện ích.',
         origin_not_allowed: 'Nguồn truy cập chưa được dịch vụ chấp nhận. Hãy cập nhật tiện ích.',
-        consent_required: 'Cần đồng ý gửi nội dung đến DeepSeek trước khi đánh giá.',
+        consent_required: 'Cần đồng ý gửi nội dung đến ScaMo AI trước khi đánh giá.',
         invalid_request: 'Nội dung gửi chưa hợp lệ. Hãy xóa và chọn lại hội thoại.',
         invalid_assessment: 'Phản hồi chưa đủ hợp lệ để hiển thị kết luận. Bạn có thể thử lại.',
-        provider_auth_error: 'Dịch vụ cần kiểm tra lại kết nối DeepSeek. Vui lòng thử lại sau.',
-        provider_balance: 'Dịch vụ DeepSeek đã hết hạn mức. Vui lòng thử lại sau.',
+        provider_auth_error: 'Dịch vụ cần kiểm tra lại kết nối ScaMo AI. Vui lòng thử lại sau.',
+        provider_balance: 'Dịch vụ ScaMo AI đã hết hạn mức. Vui lòng thử lại sau.',
         extension_unavailable: 'Tiện ích mất kết nối nền. Tải lại trang Zalo và mở lại ScaMo.'
       };
       container.append(element('p', errors[code] || 'Dịch vụ đánh giá tạm thời chưa khả dụng. Bạn có thể thử lại.'),
@@ -62,11 +62,14 @@ export function mountReview(container, review) {
     }
     if (status === 'result') {
       const messages = {
-        possible_risk: 'Có dấu hiệu thao túng liên quan đến MoMo',
-        no_relevant_risk_found: 'Chưa tìm thấy dấu hiệu rủi ro liên quan đến MoMo',
-        insufficient_evidence: 'Chưa đủ thông tin để đánh giá'
+        possible_risk: 'Có dấu hiệu rủi ro',
+        no_relevant_risk_found: 'Chưa thấy dấu hiệu nguy hiểm',
+        insufficient_evidence: 'Cần thêm thông tin'
       };
-      container.append(element('h2', messages[result.verdict]));
+      const risk = element('div'); risk.className = 'risk-status risk-' + result.verdict;
+      risk.append(element('p', 'Kết quả phân tích'), element('h2', messages[result.verdict]));
+      if (result.verdict === 'no_relevant_risk_found') risk.append(element('p', 'Chưa thấy dấu hiệu thao túng liên quan đến MoMo trong nội dung này. Đây không phải bảo đảm an toàn; hãy xác minh người nhận trước khi chuyển tiền.'));
+      container.append(risk);
       if (result.verdict === 'insufficient_evidence') {
         container.append(element('p', 'Nội dung đã gửi chưa đủ để kết luận có thao túng gắn với giao dịch MoMo.'));
         if (result.action === 'none' || !result.actionEvidenceIds.length) container.append(element('p', 'Phản hồi chưa xác định được yêu cầu giao dịch MoMo trong nội dung đã gửi.'));

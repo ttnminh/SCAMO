@@ -80,7 +80,7 @@ export default function Page() {
             </article>
           ))}
           <p className={e.status} data-anim="step">
-            Bạn quyết định nội dung gửi đi. Chỉ bản xem trước đã được bạn đồng ý mới được gửi đến DeepSeek để đánh giá.
+            Bạn quyết định nội dung gửi đi. Chỉ bản xem trước đã được bạn đồng ý mới được gửi đến ScaMo AI để đánh giá.
           </p>
           <a className={`${s.btn} ${s.btnGhost}`} href="/#tai-ve" data-anim="step">Cài tiện ích cho Zalo Web →</a>
         </aside>

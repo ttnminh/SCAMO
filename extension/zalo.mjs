@@ -28,6 +28,9 @@ function mount() {
   const status = element('p', 'Chỉ theo dõi hội thoại bạn chọn.');
   status.className = 'monitor-status'; status.setAttribute('aria-live', 'polite');
   const results = element('section');
+  const permission = element('section'); permission.className = 'session-permission';
+  const permissionMode = element('div'); permissionMode.className = 'permission-mode';
+  let permissionResolve;
   let thread;
   let lastThread;
   let frontier;
@@ -62,7 +65,7 @@ function mount() {
       return !seen.has(row.id + ':image:' + [...row.querySelectorAll('img')].indexOf(image));
     }).length;
     return unread ? `Còn ${unread} ảnh chưa đọc được. Preview chỉ gồm nội dung bên dưới; hãy hiện trọn ảnh trong khung chat để bổ sung.`
-      : 'DeepSeek chỉ nhận nội dung bên dưới, gồm phần trích xuất ảnh nếu có; không nhận ảnh gốc.';
+      : 'ScaMo AI chỉ nhận nội dung bên dưới.';
   });
   const observer = new MutationObserver(scan);
 
@@ -157,7 +160,7 @@ function mount() {
         if (!extracted.ocrUnavailable || extracted.qrDecoded) review.add({ id: extracted.ocrUnavailable ? id + ':qr-only' : id, role: row.classList.contains('me') ? 'outgoing' : 'incoming', text: extracted.text, visualAction: extracted.visualAction });
         persist();
         updateManual();
-        status.textContent = extracted.ocrUnavailable ? 'Đã kiểm tra mã QR.' : 'Đang theo dõi hội thoại đã chọn.';
+        status.textContent = extracted.ocrUnavailable ? 'Đã kiểm tra mã QR.' : 'Đang theo dõi hội thoại.';
       }
     } catch {
       imageRetryAt = Date.now() + 10000;
@@ -165,9 +168,41 @@ function mount() {
     }
   }
 
+  function chooseSessionPermission() {
+    permission.replaceChildren();
+    permission.append(element('h2', 'Cho phép ScaMo AI tự phân tích?'), element('p', 'ScaMo AI tự động phát tín hiệu cảnh báo khi có dấu hiện bất thường.'));
+    const actions = element('div'); actions.className = 'permission-actions';
+    permission.append(actions);
+    permission.setAttribute('role', 'region');
+    permission.setAttribute('aria-label', 'Quyền gửi nội dung đến ScaMo AI');
+    return new Promise(resolve => {
+      permissionResolve = resolve;
+      const choose = allowed => {
+        permissionResolve = undefined;
+        permission.replaceChildren();
+        resolve(allowed);
+      };
+      actions.append(button('Cho phép tự động', () => choose(true)), button('Để lần sau', () => choose(false)));
+      actions.querySelector('button').focus();
+    });
+  }
+
+  function showPermissionMode() {
+    permissionMode.replaceChildren(element('p', review.automaticReview ? 'ScaMo AI: tự động khi có tín hiệu bất thường.' : 'ScaMo AI: hỏi trước mỗi lần gửi.'));
+    if (review.automaticReview) permissionMode.append(button('Tắt tự động gửi', () => {
+      review.setAutomaticReview(false);
+      showPermissionMode();
+    }));
+  }
+
   function pause(message = 'ScaMo đang tạm dừng.') {
     persist();
     epoch += 1;
+    const resolve = permissionResolve;
+    permissionResolve = undefined;
+    permission.replaceChildren();
+    permissionMode.replaceChildren();
+    resolve?.(false);
     clearTimeout(imageTimer);
     clearTimeout(identityTimer);
     identityTimer = undefined;
@@ -197,8 +232,17 @@ function mount() {
         pause('Chưa xác minh được hội thoại. Bật lại để theo dõi.');
         return;
       }
+      status.textContent = 'Chọn cách gửi nội dung đến Scamo AI.';
+      const allowAutomatic = await chooseSessionPermission();
+      if (generation !== epoch) return;
+      if (threadState(threadSnapshot(document), selected) !== 'same') {
+        pause('Hội thoại đã thay đổi. Bật lại để theo dõi.');
+        return;
+      }
       review.restore(context);
+      review.setAutomaticReview(allowAutomatic);
       thread = selected;
+      showPermissionMode();
       updateManual();
       activate.disabled = false; activate.textContent = 'Tắt theo dõi'; activate.setAttribute('aria-pressed', 'true');
       lastThread = selected.key;
@@ -209,7 +253,7 @@ function mount() {
       observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'data-id', 'data-ava-uid', 'id', 'src'] });
       document.addEventListener('scroll', scan, true);
       document.addEventListener('load', scan, true);
-      status.textContent = 'Đang theo dõi hội thoại đã chọn.';
+      status.textContent = 'Đang theo dõi hội thoại.';
       scan();
     } catch {
       pause('Không thể khôi phục phiên theo dõi.');
@@ -236,7 +280,7 @@ function mount() {
   manual.className = 'manual-review';
   manual.disabled = true;
   const updateManual = () => { manual.disabled = !thread || !review.turns.length || ['preparing', 'preview', 'loading'].includes(review.state.status); };
-  panel.append(header, status, controls, manual, results);
+  panel.append(header, status, controls, permission, permissionMode, manual, results);
   mountReview(results, review);
   review.subscribe(state => {
     updateManual();
