@@ -12,20 +12,23 @@ function fresh(context) {
 }
 
 async function handle(message, sender) {
-  const fromZalo = sender.origin === 'https://chat.zalo.me' && sender.frameId === 0;
+  let origin = sender.origin;
+  if (!origin && sender.url) { try { origin = new URL(sender.url).origin; } catch {} }
+  const fromZalo = origin === 'https://chat.zalo.me' && sender.frameId === 0 && sender.tab?.id !== undefined;
   const fromSample = sender.url === chrome.runtime.getURL('sample.html');
   if (!fromZalo && !fromSample) return undefined;
-  const key = 'context:' + sender.tab.id;
+  const key = 'context:' + (sender.tab?.id ?? sender.documentId ?? 'sample');
   const requestKey = key + ':' + message.token;
   if (message.type === 'cancel') {
     requests.get(requestKey)?.abort();
     return undefined;
   }
+  if (message.type === 'assess' && !endpoint) return { error: 'not_configured' };
   if (message.type === 'assess' && endpoint && typeof message.body === 'string' && message.body.length <= 500000) {
     if (requests.has(requestKey)) return undefined;
     const controller = new AbortController();
     requests.set(requestKey, controller);
-    const timer = setTimeout(() => controller.abort(), 15000);
+    const timer = setTimeout(() => controller.abort(), 25000);
     try {
       return { result: await assessAt(endpoint, message.body, controller.signal) };
     } finally {
@@ -67,7 +70,7 @@ async function handle(message, sender) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
-  handle(message, sender).then(reply, () => reply(undefined));
+  handle(message, sender).then(reply, error => reply({ error: error?.code || 'extension_unavailable' }));
   return true;
 });
 chrome.tabs.onRemoved.addListener(tabId => storage.remove('context:' + tabId));

@@ -83,3 +83,7 @@ Automatic pressure signals stay local until a supported incoming MoMo financial-
 ## Visible image extraction (December 3 revision)
 
 After activation, process bounded visible chat-image crops locally through packaged OCR and QR decoding in an offscreen document. Include extracted uncertain text in the approval preview, not raw images or raw QR payloads. Decoded payment QR is an additional review-offer path even below the pressure threshold; it does not establish risk or MoMo identity. Validate current tab/thread and discard stale extraction. See docs/extension-review-dec03.md for limits and live-installation checks.
+
+## December 3 runtime and UI revision
+
+The team selected DeepSeek for live third-party assessment and Wrangler CLI deployment. Serve the existing Next.js static export and `/assess` through a Cloudflare Worker. Keep the provider key in a Worker secret populated from the local `.env`, never in the browser. Each preview identifies DeepSeek, requires an unchecked consent checkbox and a separate explicit send action. No request occurs on checkbox selection or monitoring activation. Preserve the frozen AWS evaluation as historical evidence. The extension uses the landing page's neobrutalist tokens, one tracking toggle, Clear and a top-right accessible SVG close control, with no model-score display or manual image-scan button.

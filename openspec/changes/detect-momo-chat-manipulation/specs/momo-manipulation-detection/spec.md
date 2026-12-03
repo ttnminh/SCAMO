@@ -111,3 +111,32 @@ The activated extension SHALL extract text and decode QR from bounded visible ch
 #### Scenario: Changed chat during extraction
 - **WHEN** the tab, thread or image changes during extraction
 - **THEN** stale extraction is discarded instead of entering the current chat context
+
+### Requirement: Explicit third-party review consent
+Before sending chat text to DeepSeek, the client SHALL display the exact redacted payload, identify the third-party recipient, require an initially unchecked consent checkbox and a separate explicit send action. Credentials SHALL remain server-side. Model diagnostics SHALL NOT be shown in the primary companion panel.
+
+#### Scenario: Preview without consent
+- **WHEN** monitoring opens a preview or the user checks the consent box without sending
+- **THEN** no contextual request is transmitted
+
+#### Scenario: Approved third-party review
+- **WHEN** the user checks consent and explicitly sends the displayed preview
+- **THEN** only that payload is assessed through the hosted endpoint and invalid evidence does not create a warning
+
+### Requirement: Manual extension review
+The companion panel SHALL offer manual review of retained messages in the actively monitored conversation regardless of local trigger score or automatic cooldown. This action SHALL open the same exact redacted preview and explicit third-party consent flow. Empty context, a changed conversation or a pending review SHALL prevent duplicate or stale submissions.
+
+#### Scenario: Review without an automatic trigger
+- **WHEN** the user selects manual review for retained messages that did not trigger automatic review
+- **THEN** the preview opens and no provider request occurs until the user grants consent and explicitly sends
+
+### Requirement: Complete and transparent review context
+Before freezing an extension review preview, the client SHALL await the current bounded visible-image extraction pass. It SHALL disclose unread visible images, preserve explicit consent and immutable approved payloads, and suppress stale preparation after pause or conversation change. Insufficient-evidence results SHALL explain missing action or tactic evidence when absent from the response without treating the outcome as safety.
+
+#### Scenario: Preview requested during OCR
+- **WHEN** automatic or manual review is requested while image extraction is pending
+- **THEN** the client waits for the shared extraction pass before previewing, or reports preparation failure after its deadline, without sending unapproved content
+
+#### Scenario: Split contextual evidence
+- **WHEN** an approved transcript contains a transfer request, unsolicited-reward advance fee and an uncertain MoMo OCR reference in separate turns
+- **THEN** the reviewer considers the combined evidence without treating the image branding as verified recipient identity or a QR alone as proof of fraud

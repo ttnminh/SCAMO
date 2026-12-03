@@ -14,9 +14,9 @@ Review date: December 3, 2026. Scope: current extension source, supplied screens
 | Medium | An image might move or a thread/tab might change while OCR is running. | Check active tab before/after screenshot capture, thread generation, source image and image position before accepting extracted text. Discard stale results. |
 | Medium | Capturing a screenshot with the panel over the image can OCR the panel rather than the image. | Hide the extension panel only during capture and restore it on capture acknowledgment, with a 1.5-second visibility fallback. |
 | Medium | Image access through canvas can be blocked by cross-origin restrictions. | Capture the active tab locally, crop to the visible image rectangle in the offscreen document, then decode/OCR. No screenshot or raw QR payload is included in cloud requests. |
-| Medium | Partially visible, small or virtualized images may be unavailable. | Process fully visible rendered images at least 96 CSS pixels per side; keep a Quét ảnh/QR control and ask users to scroll the whole image into view. Handle image-load events and cap each pass at eight images. |
+| Medium | Partially visible, small or virtualized images may be unavailable. | Process fully visible rendered images at least 96 CSS pixels per side; show an unread-image notice in the preview and ask users to scroll the whole image into view. Handle image-load events and cap each pass at eight images. |
 | Medium | OCR and QR recognition can fail or misread content. | Label extracted text as uncertain. Decode QR before OCR and blank its code area for OCR to reduce noise. Keep an explicit unavailable state; never infer safety from failure. |
-| Medium | The existing unavailable-review UI lacks a direct retry of the approved preview. | Follow-up: retain an eligible failed preview and add explicit retry, respecting current thread/generation, expiry and one in-flight request. No automatic resend. |
+| Medium | The existing unavailable-review UI lacks a direct retry of the approved preview. | The panel offers retry through a fresh consent preview, preserving thread checks, expiry and one in-flight request. No automatic resend. |
 
 ## QR interpretation
 
@@ -30,16 +30,16 @@ Payment QR offers are an additional review path, including when the pressure cla
 
 OCR runs locally using pinned Tesseract.js 6.0.1, packaged Vietnamese/English language assets and WASM. QR decoding uses jsQR 1.4.0. No remote OCR script or language download is required at runtime. OCR workers terminate after each image. The offscreen document receives only local capture messages. Raw QR payloads are discarded after deriving a candidate type; OCR text goes through the existing preview redactor and approval flow.
 
-Version 1.0.3 adds the offscreen permission and packaged WASM CSP support. Build with the existing hosted endpoint configured:
+Version 1.0.3 introduced offscreen permission and packaged WASM CSP support. Version 1.1.3 adds image-aware preview preparation and clearer insufficient-evidence results. Build with the existing hosted endpoint configured:
 
 ```sh
 SCAMO_ASSESS_URL=https://YOUR_HOST/assess npm run extension
 ```
 
-A build made without `SCAMO_ASSESS_URL` has no live assessment endpoint. Do not replace a configured demo build with that offline package inadvertently. Confirm worker permissions and OCR loading in the installed extension, not only a normal web-page test.
+Packaging defaults to `https://scamo.ttpemc.workers.dev/assess`; `SCAMO_ASSESS_URL` overrides it. Confirm worker permissions and OCR loading in the installed extension, not only a normal web-page test.
 
 ## Release verification
 
 Unit checks cover generated fictional QR decoding, unsupported links, invalid QR checksums, incoming payment QR eligibility, outgoing-image exclusion and cooldown reset. Existing text fixtures and request/evidence validation remain covered.
 
-The browser smoke uses a generated fictional MoMo URI and synthetic text, with extension runtime messaging simulated on localhost. It exercises the packaged QR/OCR bundle in actual Chrome. This is not a verification of MV3 offscreen permissions or live Zalo DOM selectors. Before recording: install the configured 1.0.3 ZIP; test a fictional QR image in the current Zalo chat, switch threads during OCR, decline a preview, and confirm no image is sent to `/assess`.
+The browser smoke uses a generated fictional MoMo URI and synthetic text, with extension runtime messaging simulated on localhost. It exercises the packaged QR/OCR bundle in actual Chrome. This is not a verification of MV3 offscreen permissions or live Zalo DOM selectors. Before recording: install the current configured ZIP; test a fictional QR image in the current Zalo chat, switch threads during OCR, decline a preview, and confirm no image is sent to `/assess`.

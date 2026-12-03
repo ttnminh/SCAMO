@@ -13,7 +13,7 @@ export function SiteNav({ home = '' }) {
     <div className={s.navLinks}>
       <a href={home + '#thuc-trang'}>Thực trạng</a>
       <a href={home + '#momo'}>MoMo đã làm</a>
-      <a href={home + '#scamo'}>ScaMo</a>
+      <a href={home + '#scamo'}>ScaMo làm gì</a>
       <a href={home + '#tai-ve'}>Tải về</a>
       <a href="/thu-ngay">Dùng thử</a>
     </div>

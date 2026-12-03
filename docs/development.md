@@ -55,4 +55,12 @@ The SDK harness also supports local reproduction through the authorized credenti
 
 Run `npm ci` and `npm run dev`. The landing page is at `/`, and the conversation editor is at `/thu-ngay`. The editor posts the approved payload to the same-origin `/assess` route. The deployed service owns that route. Without it, the client displays an unavailable assessment.
 
-Run `SCAMO_ASSESS_URL=https://your-host/assess npm run extension` to build the companion. Use the actual hosted endpoint for release. For a local package that can display the interface without sending a review, run `npm run extension` without the environment variable. The command creates the versioned ZIP and its unpacked directory in `dist/`. It also copies the ZIP to `public/downloads/scamo-extension.zip` for the landing page download. Load the unpacked directory from Chrome's extensions page, open the intended Zalo conversation, click ScaMo, then click **Bật theo dõi**. The extension popup also opens the fictional sample editor. Session context is limited to 20 messages and expires after 30 minutes.
+Run `SCAMO_ASSESS_URL=https://your-host/assess npm run extension` to build the companion. Use the actual hosted endpoint for release. Without an override, packaging uses the production endpoint; assessment still requires explicit preview consent. The command creates the versioned ZIP and its unpacked directory in `dist/`. It also copies the ZIP to `public/downloads/scamo-extension.zip` for the landing page download. Load the unpacked directory from Chrome's extensions page, open the intended Zalo conversation, click ScaMo, then click **Bật theo dõi**. The extension popup also opens the fictional sample editor. Session context is limited to 20 messages and expires after 30 minutes.
+
+## Repository hygiene
+
+Use npm with the committed `package-lock.json`; install reproducibly with `npm ci`. Do not commit a second package-manager lockfile or generated pnpm workspace configuration.
+
+Builds (`.next/`, `out/`, `dist/`, `public/downloads/`), temporary browser runs (`output/`, `.playwright-cli/`), caches and local credentials are ignored. Regenerate the downloadable extension with `npm run extension` before `npm run build`. Removing those directories does not change the deployed Cloudflare release.
+
+Keep source assets such as `extension/icons/` and `public/brand/` in Git. Preserve selected verification images in `reports/ui/` and machine-readable evidence in `reports/`; temporary browser fixtures need not be committed. Frozen corpora, model manifests and evaluation reports remain versioned. Keep `.env.example` free of real keys and keep `.env` local.

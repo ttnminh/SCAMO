@@ -1,8 +1,8 @@
+import companionStyle from './popup.css';
 import model from '../artifacts/screening-model.json';
 import { Review } from '../client/review.mjs';
 import { button, element, mountReview } from '../client/panel.mjs';
 import { assess } from './transport.mjs';
-import { renderScreeningStatus } from './screening-status.mjs';
 import { identify, messagesAfter, threadSnapshot, threadState } from './zalo-dom.mjs';
 
 const identityGraceMs = 1500;
@@ -22,19 +22,10 @@ function mount() {
   const restorePanel = message => { if (message.type === 'scamo-image-captured') host.style.visibility = ''; };
   chrome.runtime.onMessage.addListener(restorePanel);
   const shadow = host.attachShadow({ mode: 'closed' });
-  const style = element('style', `
-    :host { position:fixed; top:72px; right:16px; z-index:2147483646; max-width:min(360px,92vw); font:14px system-ui,sans-serif; }
-    aside { max-height:68vh; overflow:auto; padding:12px; background:#fff7fb; color:#36162c; border:1px solid #a52b66; border-radius:10px; box-shadow:0 4px 18px #0002; overflow-wrap:anywhere; }
-    button { margin:3px; color:#55183a; background:white; border:1px solid #99617d; border-radius:5px; padding:5px; cursor:pointer; }
-    h2,h3 { font-size:1em; }
-    .screening-status { border-top:1px solid #e9cbd9; margin-top:8px; }
-    .screening-status p { margin:6px 0; white-space:pre-wrap; }
-  `);
+  const style = element('style', companionStyle);
   const panel = element('aside');
-  const status = element('p', 'ScaMo đang tạm dừng.');
-  const screening = element('section');
-  screening.className = 'screening-status';
-  screening.setAttribute('aria-live', 'polite');
+  const status = element('p', 'Chỉ theo dõi hội thoại bạn chọn.');
+  status.className = 'monitor-status'; status.setAttribute('aria-live', 'polite');
   const results = element('section');
   let thread;
   let lastThread;
@@ -42,7 +33,7 @@ function mount() {
   let epoch = 0;
   let identityTimer;
   let sequence = 0;
-  let imageScanning = false;
+  let imageScan;
   let imageTimer;
   let imageRetryAt = 0;
   let seen = new Set();
@@ -59,6 +50,18 @@ function mount() {
     const result = await assess(body, signal);
     if (!thread || threadState(threadSnapshot(document), thread) !== 'same') throw new Error('Thread unavailable');
     return result;
+  }, async () => {
+    scan();
+    await scanImages();
+    if (!thread || threadState(threadSnapshot(document), thread) !== 'same') throw Error('Thread unavailable');
+    const snapshot = threadSnapshot(document);
+    const unread = [...snapshot.list.querySelectorAll('.chat-message img')].filter(image => {
+      if (image.naturalWidth < 96 || image.naturalHeight < 96 || !onScreen(image, snapshot.frame)) return false;
+      const row = image.closest('.chat-message');
+      return !seen.has(row.id + ':image:' + [...row.querySelectorAll('img')].indexOf(image));
+    }).length;
+    return unread ? `Còn ${unread} ảnh chưa đọc được. Preview chỉ gồm nội dung bên dưới; hãy hiện trọn ảnh trong khung chat để bổ sung.`
+      : 'DeepSeek chỉ nhận nội dung bên dưới, gồm phần trích xuất ảnh nếu có; không nhận ảnh gốc.';
   });
   const observer = new MutationObserver(scan);
 
@@ -104,14 +107,19 @@ function mount() {
     clearTimeout(imageTimer);
     imageTimer = setTimeout(scanImages, 600);
     if (updated) {
-      renderScreeningStatus(screening, review.turns, model.trigger);
+      updateManual();
       persist();
     }
   }
 
-  async function scanImages() {
-    if (!thread || imageScanning || Date.now() < imageRetryAt) return;
-    imageScanning = true;
+  function scanImages() {
+    if (imageScan) return imageScan;
+    imageScan = performImageScan().finally(() => { imageScan = undefined; });
+    return imageScan;
+  }
+
+  async function performImageScan() {
+    if (!thread || Date.now() < imageRetryAt) return;
     const generation = epoch;
     try {
       const snapshot = threadSnapshot(document);
@@ -129,7 +137,7 @@ function mount() {
         if (rect.left < 0 || rect.top < 0 || rect.right > innerWidth || rect.bottom > innerHeight) continue;
         if (threadState(threadSnapshot(document), thread) !== 'same') break;
         const source = image.currentSrc;
-        status.textContent = 'Đang đọc ảnh/QR cục bộ; ảnh không được gửi lên máy chủ…';
+        status.textContent = 'Đang đọc nội dung ảnh…';
         host.style.visibility = 'hidden';
         const restoreTimer = setTimeout(() => { host.style.visibility = ''; }, 1500);
         let extracted;
@@ -139,20 +147,21 @@ function mount() {
         } finally { clearTimeout(restoreTimer); host.style.visibility = ''; }
         if (!thread || generation !== epoch || !image.isConnected || image.currentSrc !== source
             || threadState(threadSnapshot(document), thread) !== 'same') break;
-        if (!extracted || extracted.error) { imageRetryAt = Date.now() + 10000; status.textContent = 'Chưa đọc được ảnh. Cuộn để hiện trọn ảnh rồi bấm Quét ảnh/QR.'; break; }
+        if (!extracted || extracted.error) { imageRetryAt = Date.now() + 10000; status.textContent = 'Chưa đọc được ảnh. Hãy cuộn để hiện trọn ảnh.'; break; }
         const after = image.getBoundingClientRect();
         if (Math.abs(after.x - rect.x) > 2 || Math.abs(after.y - rect.y) > 2) continue;
-        seen.add(id);
+        if (extracted.ocrUnavailable) imageRetryAt = Date.now() + 10000;
+        else seen.add(id);
         if (seen.size > 200) seen.delete(seen.values().next().value);
-        review.add({ id, role: row.classList.contains('me') ? 'outgoing' : 'incoming', text: extracted.text, visualAction: extracted.visualAction });
-        renderScreeningStatus(screening, review.turns, model.trigger);
+        if (!extracted.ocrUnavailable || extracted.qrDecoded) review.add({ id: extracted.ocrUnavailable ? id + ':qr-only' : id, role: row.classList.contains('me') ? 'outgoing' : 'incoming', text: extracted.text, visualAction: extracted.visualAction });
         persist();
-        status.textContent = extracted.ocrUnavailable ? 'Đã kiểm tra QR; OCR chưa khả dụng. Có thể quét lại sau.' : 'Đang theo dõi hội thoại; ảnh đã được đọc cục bộ.';
+        updateManual();
+        status.textContent = extracted.ocrUnavailable ? 'Đã kiểm tra mã QR.' : 'Đang theo dõi hội thoại đã chọn.';
       }
     } catch {
       imageRetryAt = Date.now() + 10000;
-      if (thread && generation === epoch) status.textContent = 'Đọc ảnh chưa khả dụng. Thử Quét ảnh/QR sau ít giây.';
-    } finally { imageScanning = false; }
+      if (thread && generation === epoch) status.textContent = 'Chưa đọc được ảnh. Hãy cuộn ảnh vào khung chat rồi thử lại.';
+    }
   }
 
   function pause(message = 'ScaMo đang tạm dừng.') {
@@ -167,10 +176,11 @@ function mount() {
     document.removeEventListener('load', scan, true);
     review.clear();
     status.textContent = message;
-    activate.disabled = false;
+    activate.disabled = false; activate.textContent = 'Bật theo dõi'; activate.setAttribute('aria-pressed', 'false');
   }
 
   const activate = button('Bật theo dõi', async () => {
+    if (thread) { pause('Đã tắt theo dõi.'); return; }
     const selected = identify(threadSnapshot(document));
     if (!selected) {
       status.textContent = 'Không xác định được hội thoại đang mở.';
@@ -188,6 +198,8 @@ function mount() {
       }
       review.restore(context);
       thread = selected;
+      updateManual();
+      activate.disabled = false; activate.textContent = 'Tắt theo dõi'; activate.setAttribute('aria-pressed', 'true');
       lastThread = selected.key;
       frontier = context?.frontier ?? review.turns.at(-1)?.id;
       seen = new Set(review.turns.map(turn => turn.id));
@@ -197,25 +209,36 @@ function mount() {
       document.addEventListener('scroll', scan, true);
       document.addEventListener('load', scan, true);
       status.textContent = 'Đang theo dõi hội thoại đã chọn.';
-      renderScreeningStatus(screening, review.turns, model.trigger);
       scan();
     } catch {
       pause('Không thể khôi phục phiên theo dõi.');
     }
   });
 
-  panel.append(status, activate, button('Tạm dừng', () => pause()), button('Quét ảnh/QR', () => scanImages()), button('Xóa nội dung', () => {
+  const header = element('header'); header.className = 'panel-header';
+  const wordmark = element('strong', 'ScaMo'); wordmark.className = 'wordmark';
+  const close = button('', () => { pause(); chrome.runtime.onMessage.removeListener(restorePanel); host.remove(); });
+  close.className = 'icon-close'; close.setAttribute('aria-label', 'Đóng ScaMo'); close.title = 'Đóng ScaMo';
+  close.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  header.append(wordmark, close);
+  const controls = element('div'); controls.className = 'monitor-controls';
+  activate.setAttribute('aria-pressed', 'false');
+  controls.append(activate, button('Xóa', () => {
     if (lastThread) cleared = { thread: lastThread, ids: new Set(seen) };
-    pause();
-    queue = queue.catch(() => {}).then(() => send('clear'));
-  }), button('Đóng', () => {
-    pause();
-    chrome.runtime.onMessage.removeListener(restorePanel);
-    host.remove();
-  }), screening, results);
+    pause(); queue = queue.catch(() => {}).then(() => send('clear'));
+  }));
+  const manual = button('Đánh giá hội thoại', () => {
+    if (!thread || threadState(threadSnapshot(document), thread) !== 'same') { pause('Bật theo dõi hội thoại trước khi đánh giá.'); return; }
+    scan();
+    if (thread) review.preview();
+  });
+  manual.className = 'manual-review';
+  manual.disabled = true;
+  const updateManual = () => { manual.disabled = !thread || !review.turns.length || ['preparing', 'preview', 'loading'].includes(review.state.status); };
+  panel.append(header, status, controls, manual, results);
   mountReview(results, review);
   review.subscribe(state => {
-    if (state.status === 'idle') renderScreeningStatus(screening, review.turns, model.trigger);
+    updateManual();
     if (state.status === 'loading' || state.status === 'idle') persist();
   });
   shadow.append(style, panel);

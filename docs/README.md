@@ -4,6 +4,7 @@ This documentation describes the screening and evaluation package and its integr
 
 | Document | Purpose |
 |---|---|
+| [DeepSeek deployment](deepseek-deployment.md) | Third-party consent, secrets and Wrangler release |
 | [Extension review](extension-review-dec03.md) | Image/QR changes, findings and release checks |
 | [Demo scenarios](demo-scenarios.md) | Two fictional Vietnamese recording scripts |
 | [Product overview](overview.md) | Users, scope and delivery requirements |

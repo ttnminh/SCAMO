@@ -50,3 +50,11 @@ The local Next.js editor passed Chromium checks for manual and automatic review,
 
 - [x] 8.1 Package local QR decoding and Vietnamese/English OCR; add guarded visible-image capture, preview integration and payment-candidate tests.
 - [ ] 8.2 Verify the installed MV3 build on live Zalo with fictional incoming images, offscreen loading, thread changes and declined previews; record configured endpoint and version.
+
+## 9. DeepSeek context completeness repair
+
+- [x] 9.1 Await the shared visible-image extraction pass before automatic/manual previews; verify fixed payload, no pre-consent send, preparation deadline and stale-preview suppression with unit tests and synthetic browser evidence.
+- [x] 9.2 Clarify cross-turn action/reward/product context and uncertain OCR in the live DeepSeek prompt; validate fictional gift, routine purchase, parcel-only and bank-QR-only inputs. Preserve failed candidate evidence and prevent the legacy negative QR disclaimer from establishing positive MoMo scope.
+- [x] 9.3 Explain missing action/tactic evidence and unread visible images in the panel without presenting insufficient evidence as safety. Verify the rendered result using a simulated extension transport. Live personal-account verification remains task 8.2.
+
+Runtime repair evidence: `reports/deepseek-context-review-1.1.3.json`, `reports/ui/image-context-ready.png`, and the Node runtime suite. These are separate from frozen model and held-out evaluation evidence.

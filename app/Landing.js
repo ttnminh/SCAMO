@@ -162,7 +162,7 @@ export default function Landing({ download, version }) {
           <strong>⚠ ScaMo: có dấu hiệu thao túng</strong>
           <span>Yêu cầu chuyển tiền qua MoMo đi kèm đe dọa và giới hạn thời gian. Hãy tạm dừng và xác minh qua kênh chính thức.</span>
         </div>
-        <div className={s.sticker} data-anim="sticker" aria-hidden="true">DỪNG LẠI • KIỂM TRA • DỪNG LẠI • KIỂM TRA •</div>
+        <div className={s.sticker} data-anim="sticker" aria-hidden="true">DỪNG LẠI • KIỂM TRA • PHÁT HIỆN • CẢNH BÁO •</div>
       </div>
     </header>
 
@@ -246,10 +246,6 @@ export default function Landing({ download, version }) {
           </article>
         ))}
       </div>
-      <p className={s.note}>
-        ScaMo không gửi tin nhắn thay bạn và không chặn khung chat. Ngữ cảnh giữ tối đa 20 tin nhắn trong 30 phút.
-        Nhắc đến MoMo, hạn chót hay khoản vay không đủ để kết luận là lừa đảo.
-      </p>
     </section>
 
     <section className={s.section} id="tai-ve">

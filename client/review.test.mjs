@@ -133,3 +133,71 @@ test('outgoing QR and unrecognized visual flags never trigger', context => {
   review.clear();
   assert.equal(review.availableAt, 0);
 });
+
+test('manual review bypasses trigger and cooldown but never sends until approval', context => {
+  clock(context);
+  let calls=0;
+  const review=new Review(model,()=>{calls++;});
+  review.add({id:'routine',role:'incoming',text:'Xin chào bạn.'});
+  review.availableAt=Date.now()+60000;
+  review.preview();
+  assert.equal(review.state.status,'preview');
+  assert.equal(calls,0);
+  review.clear();
+});
+
+
+test('preview waits for image context and still requires explicit approval', async context => {
+  clock(context);
+  let finish;
+  let calls = 0;
+  const extracted = new Promise(resolve => { finish = resolve; });
+  const review = new Review(model, () => { calls++; }, async () => {
+    await extracted;
+    review.add({ id: 'image', role: 'incoming', text: '[Ảnh] mo\nmo QR thanh toán VND', visualAction: 'bank_transfer' });
+    return 'Image extraction complete';
+  });
+  review.add({ id: 'request', role: 'incoming', text: 'Chuyển tiền để nhận quà.' });
+  const preparing = review.preview();
+  await Promise.resolve();
+  assert.equal(review.state.status, 'preparing');
+  assert.equal(review.preview(), undefined);
+  assert.equal(calls, 0);
+  finish();
+  await preparing;
+  assert.equal(review.state.status, 'preview');
+  assert.equal(review.state.request.turns.length, 2);
+  assert.match(review.state.request.turns[1].text, /QR thanh toán/);
+  assert.equal(calls, 0);
+  review.clear();
+});
+
+test('clear during preview preparation suppresses a stale preview', async context => {
+  clock(context);
+  let finish;
+  const review = new Review(model, () => {}, () => new Promise(resolve => { finish = resolve; }));
+  review.add({ id: 'request', role: 'incoming', text: 'Xin chào.' });
+  const preparing = review.preview();
+  await Promise.resolve();
+  review.clear();
+  finish();
+  await preparing;
+  assert.equal(review.state.status, 'idle');
+  assert.equal(review.turns.length, 0);
+});
+
+
+test('stalled image preparation fails visibly without sending', async context => {
+  clock(context);
+  let calls = 0;
+  const review = new Review(model, () => { calls++; }, () => new Promise(() => {}));
+  review.add({ id: 'request', role: 'incoming', text: 'Xin chào.' });
+  const preparing = review.preview();
+  await Promise.resolve();
+  context.mock.timers.tick(30000);
+  await preparing;
+  assert.equal(review.state.status, 'unavailable');
+  assert.equal(review.state.code, 'context_unavailable');
+  assert.equal(calls, 0);
+  review.clear();
+});
