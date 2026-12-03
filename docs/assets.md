@@ -23,3 +23,7 @@ NumPy, SciPy and scikit-learn provide CPU training. JSON Schema validates bounda
 OpenAI Codex assisted code, documentation, fictional examples, labels and review. AWS Bedrock Claude Opus 4.6 produced the recorded live assessments. Saved expected fixture labels are test metadata and must not replace live assessment in the product.
 
 The team has not selected a repository-wide software license. The auxiliary dataset retains its source attribution and license obligations.
+
+## Local image analysis
+
+The extension packages jsQR 1.4.0, Tesseract.js 6.0.1, its WASM core and Vietnamese/English language data from the pinned npm packages. Upstream license files apply. The qrcode package is a development-only dependency for synthetic non-payable test images. The supplied personal payment QR is not included in the fixtures.

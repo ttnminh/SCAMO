@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-03",
+  "runtime": "Actual Chrome through Playwright CLI",
+  "scope": "Packaged vision bundle on localhost with simulated chrome.runtime; not live MV3/Zalo validation",
+  "input": "Synthetic canvas with NAP TIEN NHAN QUA MOMO and non-payable momo://transfer?recipient=SCAMO_DEMO_ONLY",
+  "result": {
+    "qrDecoded": true,
+    "visualAction": "momo_transfer",
+    "ocrUnavailable": false,
+    "ocrText": "NAP TIEN NHAN QUA MOMO"
+  },
+  "unitTestsPassed": 15,
+  "build": "1.0.3",
+  "liveEndpointConfigured": false
+}
