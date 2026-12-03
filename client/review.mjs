@@ -69,13 +69,16 @@ export class Review {
     clearTimeout(this.expiry);
     this.turns = [];
     this.pair = undefined;
+    this.availableAt = 0;
     this.invalidate();
   }
 
   replace(turns) {
     const lastPair = this.pair;
+    const cooldown = this.availableAt;
     const pending = this.pending;
     this.clear();
+    this.availableAt = cooldown;
     for (const turn of turns) this.add(turn, false);
     this.updateEvidence();
     if (this.pair === lastPair) this.pending = pending;
@@ -107,6 +110,7 @@ export class Review {
     const { role, text, id } = turn;
     this.turns = [...this.turns.filter(item => at - item.at < windowMs), {
       id, role, text: text.slice(0, 4000), at,
+      visualAction: ['momo_transfer', 'bank_transfer'].includes(turn.visualAction) ? turn.visualAction : undefined,
       score: role === 'incoming' ? score(this.model, text.slice(0, 4000)) : 0
     }].slice(-turnLimit);
     this.scheduleExpiry();
@@ -118,6 +122,7 @@ export class Review {
     const recent = [];
     let pressure;
     let action;
+    let visual;
     for (const item of this.turns.filter(item => item.role === 'incoming')) {
       recent.push(item);
       if (recent.length > 5) recent.shift();
@@ -125,9 +130,10 @@ export class Review {
       if (item.score >= strong) pressure = item;
       else if (item.score >= weak && supporting.length >= weakCount) pressure = supporting.at(-weakCount);
       if (hasAction(item.text)) action = item;
+      if (item.visualAction) visual = item;
     }
-    if (!pressure || !action) return;
-    const pair = JSON.stringify([pressure.id, action.id]);
+    if ((!pressure || !action) && !visual) return;
+    const pair = visual && (!pressure || !action) ? JSON.stringify(['visual', visual.id]) : JSON.stringify([pressure.id, action.id]);
     if (pair === this.pair) return;
     this.pair = pair;
     this.pending ??= Date.now() + 2000;
