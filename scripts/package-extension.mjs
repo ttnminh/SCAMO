@@ -27,6 +27,11 @@ await cp('extension/vision.html', out + '/vision.html');
 for (const file of ['popup.html', 'popup.mjs', 'sample.html']) await cp('extension/' + file, out + '/' + file);
 await cp('app/style.css', out + '/style.css');
 await writeFile(out + '/manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+const packagedFiles = ['manifest.json', 'popup.html', 'popup.mjs', 'sample.html', 'sample.js', 'style.css', 'worker.mjs', 'zalo.js'];
+execFileSync('zip', ['-q', '-FS', '../scamo-extension-' + manifest.version + '.zip', ...packagedFiles], { cwd: out });
+// The landing page serves this stable copy at /downloads/scamo-extension.zip.
+await mkdir('public/downloads', { recursive: true });
+await cp(out + '.zip', 'public/downloads/scamo-extension.zip');
 const packagedFiles = ['manifest.json', 'popup.html', 'popup.mjs', 'sample.html', 'sample.js', 'style.css', 'worker.mjs', 'zalo.js', 'vision.html', 'vision.js', 'ocr'];
 execFileSync('zip', ['-q', '-r', '-FS', '../scamo-extension-' + manifest.version + '.zip', ...packagedFiles], { cwd: out });
 console.log(out + '.zip');

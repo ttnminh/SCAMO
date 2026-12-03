@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 64" role="img" aria-label="ScaMo">
+  <rect x="7" y="7" width="54" height="54" rx="12" fill="#111"/>
+  <rect x="3" y="3" width="54" height="54" rx="12" fill="#A50064" stroke="#111" stroke-width="3"/>
+  <path d="M15 17h30a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H29l-9 8v-8h-5a4 4 0 0 1-4-4V21a4 4 0 0 1 4-4z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="27.5" y="21" width="5" height="10" rx="2.5" fill="#A50064"/>
+  <circle cx="30" cy="35" r="2.6" fill="#A50064"/>
+  <text x="74" y="45" font-family="'Be Vietnam Pro', 'Arial Black', sans-serif" font-weight="900" font-size="38" letter-spacing="-1.5" fill="#111">Sca<tspan fill="#A50064">Mo</tspan></text>
+</svg>
