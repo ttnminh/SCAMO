@@ -1,0 +1,79 @@
+/* Editor page. Tokens (--magenta, --ink, --border...) come from `.page` in landing.module.css. */
+.main { max-width: 1280px; margin: 0 auto; padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 7vw, 5rem); }
+.header { margin-bottom: 2.5rem; }
+.header h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); font-weight: 900; margin: 1.1rem 0 1.2rem; }
+.header h1 mark { background: var(--magenta); color: #fff; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+
+.panel { background: #fff; border: var(--border); border-radius: 22px; box-shadow: 12px 12px 0 var(--magenta), 12px 12px 0 3px var(--ink); }
+.panelBar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.8rem 1.1rem; border-bottom: var(--border); font-weight: 800; background: var(--pink); border-radius: 19px 19px 0 0; }
+.limit { font-family: var(--font-mono), monospace; font-size: 0.75rem; text-transform: uppercase; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0.1rem 0.55rem; }
+
+/* Elements below are created by client/editor.mjs and client/panel.mjs. */
+.editor { padding: 1.1rem; display: grid; gap: 1rem; }
+.editor :global(button),
+.editor :global(select) {
+  font: inherit; font-weight: 700; font-size: 0.92rem; color: var(--ink); background: #fff;
+  border: 2px solid var(--ink); border-radius: 10px; padding: 0.55rem 0.9rem; box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s; cursor: pointer;
+}
+.editor :global(button:enabled:hover),
+.editor :global(select:hover) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.editor :global(button:enabled:active) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.editor :global(button:disabled) { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.editor :global(button:focus-visible),
+.editor :global(select:focus-visible),
+.editor :global(textarea:focus-visible) { outline: 3px solid var(--hot); outline-offset: 2px; }
+
+/* Controls row: add, request review, clear, sample picker. */
+.editor > div:first-child { display: flex; flex-wrap: wrap; gap: 0.6rem; padding-bottom: 1rem; border-bottom: 2px dashed var(--ink); }
+.editor > div:first-child > button:nth-child(2) { background: var(--magenta); color: #fff; }
+.editor > div:first-child > select { background: var(--yellow); }
+
+/* Message rows, shown as chat bubbles. */
+.editor > div:nth-child(2) { display: grid; gap: 0.8rem; }
+.editor :global(.turn) {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.6rem; align-items: start;
+  width: min(100%, 92%); padding: 0.7rem; background: #f3f3f3; border: 2px solid var(--ink); border-radius: 16px 16px 16px 4px;
+}
+.editor :global(.turn:has(option[value="outgoing"]:checked)) { justify-self: end; background: var(--mint); border-radius: 16px 16px 4px 16px; }
+.editor :global(.turn select) { padding: 0.4rem 0.6rem; box-shadow: 2px 2px 0 var(--ink); font-size: 0.85rem; }
+.editor :global(.turn button) { padding: 0.4rem 0.7rem; box-shadow: 2px 2px 0 var(--ink); font-size: 0.85rem; background: var(--pink); }
+.editor :global(textarea) {
+  font: inherit; font-size: 0.95rem; min-height: 3.2rem; resize: vertical; width: 100%;
+  border: 2px solid var(--ink); border-radius: 10px; padding: 0.55rem 0.7rem; background: #fff; color: var(--ink);
+}
+
+/* Result: preview, loading, verdict or unavailable message. */
+.editor > section:empty { display: none; }
+.editor > section {
+  background: var(--yellow); border: var(--border); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.2rem 1.3rem; overflow-wrap: anywhere;
+}
+.editor > section :global(h2) { font-size: 1.35rem; font-weight: 900; margin: 0 0 0.5rem; }
+.editor > section :global(h3) { font-family: var(--font-mono), monospace; font-size: 0.8rem; text-transform: uppercase; margin: 1rem 0 0.4rem; }
+.editor > section :global(ol),
+.editor > section :global(ul) { margin: 0.6rem 0 1rem; padding-left: 1.3rem; display: grid; gap: 0.35rem; }
+.editor > section :global(li) { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 0.45rem 0.7rem; }
+.editor > section :global(button) { margin: 0.3rem 0.5rem 0 0; }
+.editor > section :global(button:first-of-type) { background: var(--magenta); color: #fff; }
+.editor > section:has(:global(h3)) { background: var(--magenta); color: #fff; }
+.editor > section:has(:global(h3)) :global(li) { color: var(--ink); }
+.editor > section:has(:global(h3)) :global(button) { background: #fff; color: var(--ink); }
+
+/* Sidebar */
+.aside { display: grid; gap: 1rem; }
+.step { display: grid; grid-template-columns: auto 1fr; gap: 1rem; background: #fff; border: var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 1.1rem; }
+.step h2 { font-size: 1.1rem; font-weight: 800; max-width: none; margin-bottom: 0.3rem; }
+.step p { font-size: 0.92rem; margin: 0; }
+.stepNo { font-family: var(--font-mono), monospace; font-weight: 700; font-size: 1.8rem; line-height: 1; color: var(--magenta); margin: 0 !important; }
+.status { background: var(--pink); border: 2px dashed var(--ink); border-radius: 12px; padding: 0.9rem 1rem; font-size: 0.9rem; font-weight: 600; margin: 0 !important; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .editor :global(.turn) { width: 100%; grid-template-columns: 1fr auto; }
+  .editor :global(.turn textarea) { grid-column: 1 / -1; grid-row: 2; }
+}
