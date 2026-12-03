@@ -115,21 +115,26 @@ export default function Landing({ download, version }) {
         node.style.minWidth = node.getBoundingClientRect().width + 'px';
         node.textContent = formatNumber(0, Number(node.dataset.decimals || 0));
       });
-      gsap.set('[data-anim="card"]', { autoAlpha: 0, y: 60 });
+      // will-change gives each element its own layer while it animates, so the page layer is not repainted
+      // every frame. clearProps removes it when the tween ends.
+      const layer = 'transform, opacity';
+      gsap.set('[data-anim="card"]', { autoAlpha: 0, y: 60, willChange: layer });
       ScrollTrigger.batch('[data-anim="card"]', {
         start: 'top 88%', once: true,
         onEnter: batch => {
-          gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.6, ease: 'back.out(1.4)', clearProps: 'transform' });
+          gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.6, ease: 'back.out(1.4)', clearProps: 'transform,willChange' });
           batch.flatMap(card => [...card.querySelectorAll('[data-count]')]).forEach(countUp);
         }
       });
 
       gsap.utils.toArray('[data-anim="heading"]').forEach(node => {
-        gsap.from(node, { x: -60, autoAlpha: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: node, start: 'top 85%', once: true } });
+        gsap.set(node, { willChange: layer });
+        gsap.from(node, { x: -60, autoAlpha: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform,willChange', scrollTrigger: { trigger: node, start: 'top 85%', once: true } });
       });
 
+      gsap.set('[data-anim="rank"], [data-anim="node"], [data-anim="download"]', { willChange: layer });
       gsap.from('[data-anim="rank"]', {
-        x: -40, autoAlpha: 0, stagger: 0.12, duration: 0.5, ease: 'power3.out',
+        x: -40, autoAlpha: 0, stagger: 0.12, duration: 0.5, ease: 'power3.out', clearProps: 'transform,willChange',
         scrollTrigger: { trigger: '[data-anim="ranks"]', start: 'top 80%', once: true }
       });
 
@@ -138,7 +143,7 @@ export default function Landing({ download, version }) {
         .from('[data-anim="arrow"]', { scaleX: 0, autoAlpha: 0, transformOrigin: 'left center', stagger: 0.3 }, 0.15);
 
       gsap.from('[data-anim="download"]', {
-        y: 80, rotate: -2, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.6)', clearProps: 'transform',
+        y: 80, rotate: -2, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.6)', clearProps: 'transform,willChange',
         scrollTrigger: { trigger: '[data-anim="download"]', start: 'top 85%', once: true }
       });
 
@@ -200,7 +205,7 @@ export default function Landing({ download, version }) {
           <article key={stat.text} className={`${s.card} ${s[stat.tone]}`} data-anim="card">
             <p className={s.statValue}>
               {stat.above && <span className={s.above}>{stat.above}</span>}{stat.prefix}<span className={s.count} data-count={stat.value} data-decimals={stat.decimals}>{formatNumber(stat.value, stat.decimals)}</span>
-              <small>{stat.unit}</small>
+              {' '}<small>{stat.unit}</small>
             </p>
             <p>{stat.text}</p>
             <Source id={stat.source} />
