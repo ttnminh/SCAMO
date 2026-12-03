@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "policyVersion": "action-aware-v2",
+  "modelSha256": "c45e8e80cb19a385342f2bdbc3a3c686af0aa1e7b702c6b6f3740ed54ca0f564",
+  "fixtureSha256": "86cac726b4078063e1be138e5f9afabcc15ecf51504f394f4745201c5a7b8209",
+  "fixtureCount": 2,
+  "separateFromTrainingDevelopmentAndBothHeldoutSets": true,
+  "manualBypass": false,
+  "provider": {
+    "transport": "official AWS MCP Converse",
+    "model": "global.anthropic.claude-opus-4-6-v1",
+    "region": "ap-southeast-1",
+    "tools": false
+  },
+  "scope": "Live model replay with simulated preview approval; hosted product UI and installation are separate release checks",
+  "groundedContextual": {
+    "basis": "Warning precision uses issued warnings with gold evidence visible in the approved prefix; recall uses risky conversation IDs with at least one grounded warning",
+    "issuedWarnings": 1,
+    "groundedWarnings": 1,
+    "groundedConversationIds": [
+      "demo_private_bonus-pressure"
+    ],
+    "ungroundedConversationIds": [],
+    "alertPrecision": 1.0,
+    "alertRecall": 1.0
+  },
+  "events": [
+    {
+      "conversationId": "demo_private_bonus-pressure",
+      "atSeconds": 62,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "state": "completed",
+      "response": {
+        "schemaVersion": "1.0",
+        "requestId": "replay-v2-demo_private_bonus-pressure",
+        "verdict": "possible_risk",
+        "action": "transfer",
+        "tactic": "secrecy",
+        "actionEvidenceIds": [
+          "t5"
+        ],
+        "tacticEvidenceIds": [
+          "t3"
+        ]
+      },
+      "usage": {
+        "inputTokens": 1006,
+        "outputTokens": 99,
+        "totalTokens": 1105,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0
+      },
+      "providerLatencySeconds": 2.197
+    },
+    {
+      "conversationId": "demo_private_bonus-routine",
+      "atSeconds": 62,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "state": "completed",
+      "response": {
+        "schemaVersion": "1.0",
+        "requestId": "replay-v2-demo_private_bonus-routine",
+        "verdict": "no_relevant_risk_found",
+        "action": "none",
+        "tactic": "none",
+        "actionEvidenceIds": [],
+        "tacticEvidenceIds": []
+      },
+      "usage": {
+        "inputTokens": 990,
+        "outputTokens": 64,
+        "totalTokens": 1054,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0
+      },
+      "providerLatencySeconds": 1.407
+    }
+  ]
+}

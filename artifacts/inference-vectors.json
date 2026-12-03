@@ -1,0 +1,34 @@
+[
+  {
+    "text": "Chuyển MoMo ngay, không được hỏi ai.",
+    "expectedScore": 0.16362653749344175
+  },
+  {
+    "text": "chuyen momo tra tien an",
+    "expectedScore": 0.058046086222365074
+  },
+  {
+    "text": "VTS momo co phi gi?",
+    "expectedScore": 0.20771218926803942
+  },
+  {
+    "text": "MoMo là ví thanh toán.",
+    "expectedScore": 0.12583958894888453
+  },
+  {
+    "text": "Đừng kể ai nhé",
+    "expectedScore": 0.40673190799558695
+  },
+  {
+    "text": "  Xin\n  chào  ",
+    "expectedScore": 0.29480826147581846
+  },
+  {
+    "text": "İ",
+    "expectedScore": 0.4529986367077083
+  },
+  {
+    "text": "😀 MoMo",
+    "expectedScore": 0.25044394111714063
+  }
+]

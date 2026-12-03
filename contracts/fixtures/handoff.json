@@ -1,0 +1,67 @@
+{
+  "fictional": true,
+  "request": {
+    "schemaVersion": "1.0",
+    "requestId": "fixture-risk-1",
+    "turns": [
+      {
+        "id": "t1",
+        "role": "incoming",
+        "text": "Đừng kể ai, làm ngay để tránh bị khóa hồ sơ."
+      },
+      {
+        "id": "t2",
+        "role": "outgoing",
+        "text": "Tôi cần làm gì?"
+      },
+      {
+        "id": "t3",
+        "role": "incoming",
+        "text": "Chuyển tiền qua MoMo ngay cho bên xử lý."
+      }
+    ]
+  },
+  "response": {
+    "schemaVersion": "1.0",
+    "requestId": "fixture-risk-1",
+    "verdict": "possible_risk",
+    "action": "transfer",
+    "tactic": "urgency",
+    "actionEvidenceIds": [
+      "t3"
+    ],
+    "tacticEvidenceIds": [
+      "t1",
+      "t3"
+    ]
+  },
+  "messages": [
+    {
+      "schemaVersion": "1.0",
+      "platform": "zalo",
+      "threadKey": "fictional-thread",
+      "messageKey": "t1",
+      "direction": "incoming",
+      "text": "Đừng kể ai, làm ngay để tránh bị khóa hồ sơ.",
+      "sequence": 0
+    },
+    {
+      "schemaVersion": "1.0",
+      "platform": "zalo",
+      "threadKey": "fictional-thread",
+      "messageKey": "t2",
+      "direction": "outgoing",
+      "text": "Tôi cần làm gì?",
+      "sequence": 1
+    },
+    {
+      "schemaVersion": "1.0",
+      "platform": "zalo",
+      "threadKey": "fictional-thread",
+      "messageKey": "t3",
+      "direction": "incoming",
+      "text": "Chuyển tiền qua MoMo ngay cho bên xử lý.",
+      "sequence": 2
+    }
+  ]
+}

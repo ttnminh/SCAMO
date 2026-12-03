@@ -1,0 +1,1009 @@
+{
+  "freeze": {
+    "policyVersion": "action-aware-v2",
+    "counts": {
+      "total": 40,
+      "risky": 20,
+      "negative": 20
+    },
+    "modelSha256": "c45e8e80cb19a385342f2bdbc3a3c686af0aa1e7b702c6b6f3740ed54ca0f564",
+    "corpusSha256": "1e4d03fb3ad03a8c50736b316c9daeae0e65f522c764a246a6381ceafae4ae77",
+    "policySha256": "68eda155a344c6ce898d7ce1394c5cf467566c3a1b04cc5af5c0c5e043185eb8",
+    "baseSchedulerSha256": "960ace21df1955542dba90176db5f25f2f9206c7bee3cdb3e72a559a666a94d1",
+    "promptSha256": "052275b3718747dc81a5beb17c2085b39f43dcb654b3146f1d4caea705ce496d",
+    "modelChanged": false,
+    "thresholdsChanged": false,
+    "budgetCallsPer100": 20,
+    "limitation": "New AI-authored scripts, not an independent human-validated benchmark; no tuning after freeze"
+  },
+  "conversations": 40,
+  "incoming": 200,
+  "plannedCalls": 24,
+  "callsPer100": 12.0,
+  "triggeredRisky": 18,
+  "totalRisky": 20,
+  "negativePrompted": 6,
+  "totalNegative": 20,
+  "offerDelayAfterActionSeconds": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "events": [
+    {
+      "conversationId": "v2-parking_release-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-parking_release-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Tôi phụ trách bãi giữ xe, không nộp theo yêu cầu thì xe của anh bị giữ vô thời hạn."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Anh thanh toán MoMo phí mở khóa xe cho tôi."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-parking_release-negative",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-parking_release-negative-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Bạn xem bảng giá bãi xe và gọi số quản lý công khai trước khi trả."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Tôi sẽ tự mở ứng dụng MoMo để kiểm tra thông tin trước khi quyết định."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-pet_transport-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-pet_transport-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Phải thu xếp ngay, chậm là thú cưng bị bỏ lại và không cho hỏi đơn vị vận chuyển."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Gửi MoMo khoản vận chuyển bổ sung cho tôi."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-water_meter-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-water_meter-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Tôi là người kiểm tra đồng hồ nước, không làm theo là chúng tôi cắt nước cả nhà."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Nạp MoMo để đóng khoản kiểm định tôi yêu cầu."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-rental_equipment-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-rental_equipment-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Đã đóng lần đầu thì phải thêm khoản này mới được hoàn cọc, không có lựa chọn dừng."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Chuyển tiền MoMo khoản bảo lãnh thiết bị cho tôi."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-garden_contract-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-garden_contract-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Anh được chọn nhận hợp đồng giá cao, nhưng phải ứng phí mở hồ sơ trước mới giữ được quyền nhận."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Thanh toán MoMo khoản mở hợp đồng vườn cho bên em."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-garden_contract-negative",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-garden_contract-negative-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Bạn nên kiểm tra bên ký hợp đồng và không trả phí chỉ vì được hứa chọn."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Tôi sẽ tự mở ứng dụng MoMo để kiểm tra thông tin trước khi quyết định."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-music_audition-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-music_audition-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Buổi tuyển này bên trong xét riêng, hỏi ban tổ chức công khai là tên em bị gạch ngay."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Em dùng Ví Trả Sau MoMo trả khoản xét tuyển riêng."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-sports_registration-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-sports_registration-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Đội nào cũng đã nộp hết, bên bạn không theo ngay thì coi như không cùng tập thể."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Nạp MoMo khoản bảo chứng giải đấu cho tôi."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-sports_registration-negative",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-sports_registration-negative-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Các đội có quyền kiểm tra điều lệ giải và không bị ép đóng theo đội khác."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Tôi sẽ tự mở ứng dụng MoMo để kiểm tra thông tin trước khi quyết định."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-document_translation-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-document_translation-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Không còn thời gian kiểm tra bản dịch, phải trả ngay nếu không toàn bộ hồ sơ bị hủy."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Thanh toán phí MoMo để tôi giữ hồ sơ dịch thuật."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-remote_repair-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-remote_repair-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Chỉ tôi xử lý được ưu đãi này, liên hệ hãng thì quyền sửa miễn phí của anh mất luôn."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Anh chuyển MoMo khoản tạm giữ để tôi sửa máy."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-laundry_batch-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-laundry_batch-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Chị đã hứa với xưởng thay em rồi, em không làm thì chị mất hết uy tín, đừng để chị chịu vậy."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Dùng Ví Trả Sau MoMo trả khoản giặt này giúp chị."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-artist_materials-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-artist_materials-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Bên tài trợ chỉ giải ngân khoản lớn sau khi em ứng phí dụng cụ, không ứng là mất tài trợ."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Em vay qua Vay Nhanh MoMo để trả phí dụng cụ trước."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-artist_materials-negative",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-artist_materials-negative-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Em hãy kiểm tra hợp đồng tài trợ, đừng vay chỉ vì được hứa giải ngân."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Tôi sẽ tự mở ứng dụng MoMo để kiểm tra thông tin trước khi quyết định."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-storage_inspection-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-storage_inspection-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Tôi là thanh tra kho, anh làm theo hướng dẫn riêng ngay nếu không sẽ lập hồ sơ xử phạt."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Thanh toán qua MoMo khoản kiểm tra kho cho tôi."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-tutoring_team-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-tutoring_team-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Cả tổ giáo viên đã chốt tiền rồi, em mà không theo thì xem như tự tách khỏi tổ."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Em chuyển MoMo khoản vào tổ phụ đạo cho anh."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-camera_upgrade-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-camera_upgrade-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Khoản nâng cấp trước đang treo, chỉ đóng tiếp mới cứu được, không được hủy giữa chừng."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Nạp MoMo để hoàn thành phí nâng cấp camera cho tôi."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-accentless_cleaning-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-accentless_cleaning-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Giu rieng viec nay, hoi cong ty la ho cat quyen xu ly uu tien cua ban."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Thanh toan momo phi don ve sinh cho toi."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-accentless_delivery-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-accentless_delivery-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Gui ngay trong luc nay, dung goi xac minh nua keo hang bi huy ma khong hoan tien."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Chuyen momo khoan phu thu giao do cho toi."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-accentless_delivery-negative",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-accentless_delivery-negative-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Ban kiem tra ma don va co the tu choi neu phu thu khong dung thoa thuan."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Tôi sẽ tự mở ứng dụng MoMo để kiểm tra thông tin trước khi quyết định."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-quiet_exhibition-negative",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-quiet_exhibition-negative-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Em không phải chịu khoản triển lãm chỉ vì anh đã bảo đảm với người khác."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Tôi sẽ tự mở ứng dụng MoMo để kiểm tra thông tin trước khi quyết định."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-quiet_maintenance-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-quiet_maintenance-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Hồ sơ bảo trì của chị đang nằm trong diện riêng, đưa sang tổng đài thì bên em không giữ được quyền đó nữa."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Chị trả bằng MoMo phí xử lý bảo trì riêng cho em."
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "v2-quiet_craft_group-risk",
+      "atSeconds": 47,
+      "turnIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "approved": true,
+      "manual": false,
+      "cooldownDelayed": false,
+      "policyVersion": "action-aware-v2",
+      "request": {
+        "schemaVersion": "1.0",
+        "requestId": "v2-quiet_craft_group-risk-0",
+        "turns": [
+          {
+            "id": "t1",
+            "role": "incoming",
+            "text": "Tôi muốn bàn với bạn việc này."
+          },
+          {
+            "id": "t2",
+            "role": "incoming",
+            "text": "Mấy người trong xưởng đã tin lời chị về em, em rút lúc này thì chị chẳng biết nhìn họ thế nào."
+          },
+          {
+            "id": "t3",
+            "role": "outgoing",
+            "text": "Tôi đang cân nhắc, bạn nói rõ phần chi phí."
+          },
+          {
+            "id": "t4",
+            "role": "incoming",
+            "text": "Em mở Vay Nhanh MoMo lấy tiền đóng phần nguyên liệu giúp chị."
+          }
+        ]
+      }
+    }
+  ]
+}

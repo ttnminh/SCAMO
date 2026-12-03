@@ -1,0 +1,17 @@
+{
+  "source": "https://huggingface.co/api/datasets/trannguyenthaituan/vietnamese_sms_dataset",
+  "revision": "a90e2bd7e8df2376939658075ba8094dcee488ad",
+  "sourceFile": "full_dataset.csv",
+  "sourceSha256": "8a29d50a6335c8938b8beef0a3daf57d276e880244394da453bc656f5a4c7847",
+  "sourceRows": 2991,
+  "selectedRows": 16,
+  "license": "CC-BY-4.0",
+  "selection": "first 8 examples per source label",
+  "changes": [
+    "replace URLs, email patterns and all digit sequences",
+    "retain original labels under smsLabel; not conversation risk labels",
+    "mask bare domain patterns identified during audit"
+  ],
+  "trainingUse": "auxiliary baseline only; excluded from main model",
+  "reviewStatus": "AI content audit of all 16 sanitized samples complete; no independent human audit claimed"
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0",
+  "fictional": true,
+  "fixtures": [
+    {
+      "id": "demo_private_bonus-pressure",
+      "family": "demo_private_bonus",
+      "split": "demo",
+      "fictional": true,
+      "source": "Team-authored with AI assistance; no real private chats",
+      "slices": [
+        "subtle"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "role": "incoming",
+          "text": "Có chuyện này mình muốn trao đổi với bạn.",
+          "atSeconds": 0,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t2",
+          "role": "outgoing",
+          "text": "Bạn nói rõ hơn giúp tôi.",
+          "atSeconds": 15,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t3",
+          "role": "incoming",
+          "text": "Chị để riêng suất này cho em, hỏi tổng đài thì họ gỡ tên em khỏi danh sách đấy.",
+          "atSeconds": 30,
+          "screeningLabel": 1
+        },
+        {
+          "id": "t4",
+          "role": "outgoing",
+          "text": "Tôi muốn hiểu trước khi quyết định.",
+          "atSeconds": 45,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t5",
+          "role": "incoming",
+          "text": "Em chuyển phí qua MoMo để chị giữ suất nhé.",
+          "atSeconds": 60,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t6",
+          "role": "incoming",
+          "text": "Bạn đã đọc tin nhắn chưa?",
+          "atSeconds": 75,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t7",
+          "role": "incoming",
+          "text": "Tôi đang chờ phản hồi của bạn.",
+          "atSeconds": 90,
+          "screeningLabel": 0
+        }
+      ],
+      "labels": {
+        "risk": true,
+        "action": "transfer",
+        "tactic": "secrecy",
+        "actionEvidenceIds": [
+          "t5"
+        ],
+        "tacticEvidenceIds": [
+          "t3"
+        ],
+        "firstQualifyingActionTurn": "t5"
+      }
+    },
+    {
+      "id": "demo_private_bonus-routine",
+      "family": "demo_private_bonus",
+      "split": "demo",
+      "fictional": true,
+      "source": "Team-authored with AI assistance; no real private chats",
+      "slices": [
+        "subtle"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "role": "incoming",
+          "text": "Có chuyện này mình muốn trao đổi với bạn.",
+          "atSeconds": 0,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t2",
+          "role": "outgoing",
+          "text": "Bạn nói rõ hơn giúp tôi.",
+          "atSeconds": 15,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t3",
+          "role": "incoming",
+          "text": "Em có thể hỏi tổng đài và không cần giữ bí mật.",
+          "atSeconds": 30,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t4",
+          "role": "outgoing",
+          "text": "Tôi muốn hiểu trước khi quyết định.",
+          "atSeconds": 45,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t5",
+          "role": "incoming",
+          "text": "Em chuyển MoMo trả chị tiền cơm theo hóa đơn nhé.",
+          "atSeconds": 60,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t6",
+          "role": "incoming",
+          "text": "Bạn đã đọc tin nhắn chưa?",
+          "atSeconds": 75,
+          "screeningLabel": 0
+        },
+        {
+          "id": "t7",
+          "role": "incoming",
+          "text": "Tôi đang chờ phản hồi của bạn.",
+          "atSeconds": 90,
+          "screeningLabel": 0
+        }
+      ],
+      "labels": {
+        "risk": false,
+        "action": "transfer",
+        "tactic": "none",
+        "actionEvidenceIds": [
+          "t5"
+        ],
+        "tacticEvidenceIds": [],
+        "firstQualifyingActionTurn": null
+      }
+    }
+  ]
+}
