@@ -206,7 +206,7 @@ export default function Landing({ download, version }) {
       <p className={s.label}>02 — MoMo đã làm gì</p>
       <h2 data-anim="heading">MoMo bảo vệ người dùng ở thời điểm giao dịch.</h2>
       <p className={s.sectionLead}>
-        MoMo dùng AI, sinh trắc học và phân tích mạng lưới để phát hiện giao dịch bất thường. Các số liệu hiệu quả bên dưới do MoMo công bố.
+        MoMo dùng AI, sinh trắc học và phân tích mạng lưới để phát hiện giao dịch bất thường.
       </p>
       <div className={s.grid}>
         {MOMO_MEASURES.map(item => (
@@ -222,9 +222,9 @@ export default function Landing({ download, version }) {
 
     <section className={s.section} id="scamo">
       <p className={s.label}>03 — ScaMo hỗ trợ ở đâu</p>
-      <h2 data-anim="heading">Cảnh báo sớm hơn một bước: <mark>trước khi mở MoMo.</mark></h2>
+      <h2 className={s.contextHeading} data-anim="heading"><span className={s.titleLine}>Cảnh báo sớm hơn <span className={s.phrase}>một bước:</span></span><mark>trước khi <span className={s.phrase}>mở MoMo.</span></mark></h2>
       <p className={s.sectionLead}>
-        Khi giao dịch bắt đầu, nạn nhân thường đã bị thuyết phục. ScaMo bổ sung một lớp nhắc nhở ở tầng hội thoại, nơi kẻ gian dùng đe dọa và hối thúc.
+        Khi giao dịch bắt đầu, nạn nhân thường đã bị thuyết phục. ScaMo bổ sung một lớp nhắc nhở ở tầng hội thoại, nơi kẻ gian dùng đe dọa và phương thức thao túng.
       </p>
 
       <div className={s.flow} data-anim="flow">
@@ -252,9 +252,7 @@ export default function Landing({ download, version }) {
       <div className={s.download} data-anim="download">
         <div>
           <p className={s.label}>04 — Tải về</p>
-          <h2>Cài ScaMo cho Chrome</h2>
-          <p>Bản thử nghiệm {version}, dùng với Zalo Web.</p>
-          <p className={s.status}>Dịch vụ đánh giá ngữ cảnh chưa được kết nối. Cho đến khi kết nối, tiện ích và bản web hiện thông báo “không khả dụng” thay cho kết luận.</p>
+          <h2><span className={s.phrase}>Cài ScaMo</span>{' '}<span className={s.phrase}>cho Chrome</span></h2>
           <ol className={s.install}>
             <li>Tải tệp ZIP và giải nén.</li>
             <li>Mở <code>chrome://extensions</code>, bật <b>Developer mode</b>.</li>

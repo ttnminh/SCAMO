@@ -1,0 +1,23 @@
+/* Shared by the web app, extension pages and companion shadow root.
+   Palette inspired by https://techday.momo.vn/css/style.css. */
+:root, :host {
+  --scamo-scroll-thumb: #a50064;
+  --scamo-scroll-track: #fee5f6;
+  --scamo-scroll-hover: #d42a87;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scamo-scroll-thumb) var(--scamo-scroll-track);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--scamo-scroll-track); }
+::-webkit-scrollbar-thumb {
+  background: var(--scamo-scroll-thumb);
+  border: 2px solid var(--scamo-scroll-track);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scamo-scroll-hover); }
+::-webkit-scrollbar-corner { background: var(--scamo-scroll-track); }
+@media (forced-colors: active) {
+  * { scrollbar-color: auto; }
+}

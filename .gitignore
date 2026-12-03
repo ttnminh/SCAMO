@@ -43,4 +43,7 @@ coverage/
 
 # Local reference and export documents
 *.pdf
+# Team documents
 reports/
+openspec/
+docs/
