@@ -8,3 +8,6 @@ __pycache__/
 
 .playwright-cli/
 .agents/
+node_modules/
+.next/
+dist/

@@ -50,3 +50,9 @@ The SDK harness also supports local reproduction through the authorized credenti
 ```
 
 `evaluation.run` is the original v1 replay CLI. Use `evaluation.replay_smoke` to prepare v2 public requests; do not present a v1 CLI run as v2 evidence. Use new output filenames. Current live evaluation authorization covers fictional inputs.
+
+## Browser clients
+
+Run `npm ci` and `npm run dev` for the conversation editor. The editor posts the approved payload to the same-origin `/assess` route. The deployed service owns that route. Without it, the client displays an unavailable assessment.
+
+Run `SCAMO_ASSESS_URL=https://your-host/assess npm run extension` to build the companion. Use the actual hosted endpoint for release. For a local package that can display the interface without sending a review, run `npm run extension` without the environment variable. The command creates the versioned ZIP and its unpacked directory in `dist/`. Load the unpacked directory from Chrome's extensions page, open the intended Zalo conversation, click ScaMo, then click **Bật theo dõi**. The extension popup also opens the fictional sample editor. Session context is limited to 20 messages and expires after 30 minutes.

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "surface": "Live Zalo Web in Chrome",
+  "participantConsented": true,
+  "sameSelectedThread": true,
+  "scope": "Visible messages in the test exchange",
+  "renderedDirections": [
+    "outgoing",
+    "incoming",
+    "incoming",
+    "outgoing",
+    "incoming",
+    "outgoing"
+  ],
+  "visibleMessages": 6,
+  "uniqueMessageKeys": 6,
+  "textContainersWithDataId": 6,
+  "innerTextMatchesTextContent": 6,
+  "remarks": "One incoming message was rendered without Vietnamese diacritics. The participant sent a correction with diacritics, which the DOM preserved. The check used the live DOM with the adapter selectors.",
+  "limitations": "The MV3 extension and /assess were not run against this conversation. This evidence does not establish reload recovery, re-render deduplication, thread-switch behavior or hosted review.",
+  "longConversation": {
+    "renderedRows": 43,
+    "selectedSidebarRowUnmountedAfterScroll": true,
+    "verifiedHeaderAvatarUnchanged": true,
+    "numericMessageIdsStrictlyOrdered": true,
+    "visibleNewTurns": [
+      "incoming",
+      "outgoing"
+    ],
+    "newTurnTextMatchesDom": true,
+    "isolatedChromiumExtension": {
+      "capturedAfterSidebarAndPreviousAnchorRemoval": true,
+      "pausedOnDifferentHeader": true
+    }
+  }
+}
