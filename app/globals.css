@@ -1,0 +1,6 @@
+/* Document-level rules. Page styles live in the CSS modules; the scrollbar lives in public/brand/scrollbar.css. */
+html { scroll-padding-top: 5.5rem; }
+body { margin: 0; background: #fff4f9; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

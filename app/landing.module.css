@@ -34,11 +34,11 @@
 .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 900; font-size: 1.6rem; letter-spacing: -0.04em; color: var(--ink); text-decoration: none; }
 .brand em { font-style: normal; color: var(--magenta); }
 .navLinks { display: flex; gap: 0.3rem; }
-.navLinks a { font-family: var(--font-mono), monospace; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 0.4rem 0.7rem; border: 2px solid transparent; border-radius: 10px; }
+.navLinks a { white-space: nowrap; font-family: var(--font-mono), monospace; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 0.4rem 0.7rem; border: 2px solid transparent; border-radius: 10px; }
 .navLinks a:hover { border-color: var(--ink); background: var(--pink); }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.85rem 1.3rem; font-weight: 800; font-size: 1rem; color: var(--ink); background: #fff; border: var(--border); border-radius: 12px; box-shadow: var(--shadow); text-decoration: none; transition: transform 0.12s, box-shadow 0.12s; }
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.85rem 1.3rem; font-weight: 800; font-size: 1rem; color: var(--ink); background: #fff; border: var(--border); border-radius: 12px; box-shadow: var(--shadow); text-decoration: none; transition: transform 0.12s, box-shadow 0.12s; }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
 .btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
 .btnPrimary { background: var(--magenta); color: #fff; }
@@ -72,8 +72,8 @@
 .section { max-width: 1280px; margin: 0 auto; padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem); }
 .label { font-family: var(--font-mono), monospace; font-weight: 700; text-transform: uppercase; color: var(--magenta); margin-bottom: 1rem !important; }
 .sectionLead { font-size: 1.15rem; max-width: 46rem; margin-top: 1.2rem !important; }
-.dark { max-width: none; background: var(--plum); color: #fff; border-block: var(--border); }
-.dark > * { max-width: 1184px; margin-left: auto; margin-right: auto; }
+/* Full-width band; the padding keeps the content in the same 1184px column as the other sections. */
+.dark { max-width: none; padding-inline: max(clamp(1rem, 4vw, 3rem), calc((100% - 1184px) / 2)); background: var(--plum); color: #fff; border-block: var(--border); }
 .dark .label { color: var(--yellow); }
 .dark .card { color: var(--ink); }
 
@@ -88,7 +88,7 @@
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-top: 2.6rem; }
 .statValue { font-size: clamp(2.2rem, 3.6vw, 3.2rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.9rem !important; font-variant-numeric: tabular-nums; }
-.statValue small { font-size: 0.4em; margin-left: 0.3rem; letter-spacing: 0; }
+.statValue small { font-size: 0.4em; margin-left: 0.3rem; letter-spacing: 0; white-space: nowrap; display: inline-block; }
 
 .split { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2.5rem; margin-top: 4.5rem; align-items: start; }
 .ranks { list-style: none; counter-reset: rank; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
@@ -129,7 +129,7 @@
   .hero, .split, .download { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .grid, .steps { grid-template-columns: 1fr 1fr; }
-  .navLinks { display: none; }
+  .navLinks a:not(:last-child) { display: none; }
   .sticker { left: -10px; bottom: -40px; width: 96px; height: 96px; font-size: 0.5rem; padding: 0.8rem; }
 }
 @media (max-width: 640px) {
@@ -139,6 +139,8 @@
   .arrow::after { right: -7px; top: auto; bottom: -4px; border: 10px solid transparent; border-top: 12px solid var(--ink); border-bottom: 0; }
   .node { min-height: 0; }
   .cta .btn { width: 100%; }
+  .btn { white-space: normal; text-align: center; }
+  .nav > .btn { display: none; }
 }
 .above { display: block; font-size: 0.42em; letter-spacing: 0; margin-bottom: 0.2rem; }
 .status { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.92rem; font-weight: 600; }
@@ -149,3 +151,18 @@
 .titleLine { display: block; margin-bottom: 0.2em; }
 .contextHeading mark { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .download h2 { max-width: none; }
+
+/* Count-up numbers: Landing.js sets min-width to the final width while counting. */
+.count { display: inline-block; }
+
+/* Hide animated elements before hydration, so the server-rendered content does not flash and then replay.
+   GSAP sets autoAlpha on each element when it animates. Containers whose children animate stay visible.
+   The delayed keyframe shows everything after 3s if the script does not load. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .page [data-anim]:not([data-anim="ticker"], [data-anim="sticker"], [data-anim="flow"], [data-anim="ranks"], [data-anim="cta"]),
+  .page [data-anim="cta"] > * {
+    visibility: hidden;
+    animation: reveal 0s linear 3s forwards;
+  }
+}
+@keyframes reveal { to { visibility: visible; } }
